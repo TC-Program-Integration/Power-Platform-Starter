@@ -1,0 +1,9 @@
+{
+  "uniqueName": "FullTestFlows",
+  "displayName": "Full test flows",
+  "publisher": "FullTestPublisher",
+  "publisherDisplayName": "Full test publisher",
+  "prefix": "ft",
+  "optionPrefix": 12345,
+  "version": "1.0.0.0"
+}

@@ -1,0 +1,9 @@
+# esbuild downloads its native binary; simple-git-hooks sets up git hooks.
+onlyBuiltDependencies:
+  - esbuild
+  - simple-git-hooks
+
+# Security overrides for transitive dependencies.
+overrides:
+  katex@>=0.11.0 <0.18.2: ">=0.18.2"
+  postcss-selector-parser@<7.1.6: ">=7.1.6"

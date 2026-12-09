@@ -1,0 +1,15 @@
+node_modules/
+dist/
+pnpm-lock.yaml
+test/.report/
+test/.results/
+test/.coverage/
+# Not web code: Python flows (Black), Markdown docs, Dataverse XML queries
+flows/
+**/*.md
+tools/queries/
+.docs-repo/
+.github/
+.venv/
+uv.lock
+/release/

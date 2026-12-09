@@ -1,0 +1,50 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+  "[python]": { "editor.defaultFormatter": "ms-python.black-formatter" },
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.languageServer": "None",
+  "eslint.useFlatConfig": true,
+  "python.terminal.useEnvFile": true,
+  "terminal.integrated.defaultProfile.windows": "PowerShell 7",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell 7": {
+      "path": ["${env:USERPROFILE}\\scoop\\apps\\pwsh\\current\\pwsh.exe", "pwsh.exe"],
+      "icon": "terminal-powershell"
+    }
+  },
+  "highlight.regexFlags": "g",
+  "highlight.regexes": {
+    "(?<![fF][\"'][^\"\\n]*)(@\\{+)([^\"\\n]*?)(\\}+)": {
+      "filterLanguageRegex": "python",
+      "decorations": [
+        { "color": "#FFD700", "fontWeight": "bold", "backgroundColor": "#FFD70033" },
+        { "color": "#00E5FF", "backgroundColor": "#00E5FF1A" },
+        { "color": "#FFD700", "fontWeight": "bold", "backgroundColor": "#FFD70033" }
+      ]
+    },
+    "(?<=[fF]?\")(@)((?:(?!(?:(?<!@)|(?<=[fF][\"'][^\"'\\n]*@))\\{[^{}\"'\\n]+\\})[^\"\\n])*)": {
+      "filterLanguageRegex": "python",
+      "decorations": [
+        { "color": "#FFD700", "fontWeight": "bold", "backgroundColor": "#FFD70033" },
+        { "color": "#00E5FF", "backgroundColor": "#00E5FF1A" }
+      ]
+    },
+    "(?<=[fF]?')(@)((?:(?!(?:(?<!@)|(?<=[fF][\"'][^\"'\\n]*@))\\{[^{}\"'\\n]+\\})[^'\\n])*)": {
+      "filterLanguageRegex": "python",
+      "decorations": [
+        { "color": "#FFD700", "fontWeight": "bold", "backgroundColor": "#FFD70033" },
+        { "color": "#00E5FF", "backgroundColor": "#00E5FF1A" }
+      ]
+    },
+    "(?<=@[^\"\\n]*?(?:(?<!@)|(?<=[fF][\"'][^\"'\\n]*@))\\{[^{}\"'\\n]+\\})((?:(?!(?:(?<!@)|(?<=[fF][\"'][^\"'\\n]*@))\\{[^{}\"'\\n]+\\})[^\"\\n])+)": {
+      "filterLanguageRegex": "python",
+      "decorations": [{ "color": "#00E5FF", "backgroundColor": "#00E5FF1A" }]
+    },
+    "(?<=@[^\"\\n]*?)\\b([A-Za-z_]\\w*)(?=\\()": {
+      "filterLanguageRegex": "python",
+      "decorations": [{ "color": "#FF4DFF", "fontWeight": "bold" }]
+    }
+  }
+}

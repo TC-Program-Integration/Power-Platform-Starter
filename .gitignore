@@ -1,0 +1,36 @@
+node_modules/
+dist/
+flows/**/out/
+test/.report/
+test/.results/
+test/.coverage/
+*.log
+__pycache__/
+.env
+tools/.out/
+# CI's checkout of the docs repo (the shared guide), for the commands test
+.docs-repo/
+.eslintcache
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Written by setup.ps1
+setup.log
+/release/
+doctor-report.txt
+
+.claude
+CLAUDE.md
+.agents
+AGENTS.md
+RELEASE.md
+
+# Playwright MCP output (screenshots and page data from signed-in sessions)
+.playwright-mcp/
+
+# Per-machine/team local XrmToolBox tool overrides
+tools/xrmtoolbox/tools.local.json
+
+# Per-machine MCP server config (paths to local tools)
+.mcp.json

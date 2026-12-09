@@ -1,0 +1,13 @@
+<!-- The signed-in user's record: a quick check that pac is connected to the right org.
+     Run: pnpm dv:q tools/queries/my-user.xml -->
+<fetch count="1">
+  <entity name="systemuser">
+    <attribute name="fullname" />
+    <attribute name="internalemailaddress" />
+    <attribute name="title" />
+    <attribute name="businessunitid" />
+    <filter>
+      <condition attribute="systemuserid" operator="eq-userid" />
+    </filter>
+  </entity>
+</fetch>

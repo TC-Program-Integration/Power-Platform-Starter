@@ -1,0 +1,19 @@
+// Tests, helpers and the root configs: Node types on top of the web resource settings.
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["xrm", "node"],
+    "allowImportingTsExtensions": true,
+    "incremental": true,
+    "tsBuildInfoFile": "../node_modules/.cache/tsc/test.tsbuildinfo"
+  },
+  "include": [
+    "../src/**/*.ts",
+    "../src/**/*.tsx",
+    "**/*.ts",
+    "**/*.tsx",
+    "../*.config.ts",
+    "../*.config.mts",
+    "../webresources.config.d.mts"
+  ]
+}

@@ -1,0 +1,13 @@
+<!-- A table's API names: entitysetname is what Web API paths, @odata.bind values and
+     Power Automate's Dataverse actions use. Change the value, then:
+     Run: pnpm dv:q tools/queries/table-names.xml -->
+<fetch count="1">
+  <entity name="entity">
+    <attribute name="name" />
+    <attribute name="entitysetname" />
+    <attribute name="objecttypecode" />
+    <filter>
+      <condition attribute="name" operator="eq" value="account" />
+    </filter>
+  </entity>
+</fetch>

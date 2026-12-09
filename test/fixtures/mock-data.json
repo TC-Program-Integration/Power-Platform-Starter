@@ -1,0 +1,48 @@
+{
+  "_readme": "Fixed data for the unit and browser tests. Tests rely on these exact records: change it only together with the tests. For trying things by hand, edit tools/preview/mock-data.json instead. Lookups are written as {\"id\": ..., \"name\": ...}. Records are active unless they have \"statecode\": 1. Each table can set nameField (primary name column), idField (default <table>id) and entitySet (default <table>s). \"sources\" lists the tables the preview offers to open a page from.",
+  "user": { "id": "11111111-1111-1111-1111-111111111111", "fullname": "Preview User" },
+  "sources": ["account", "contact"],
+  "tables": {
+    "systemuser": {
+      "nameField": "fullname",
+      "records": [
+        {
+          "systemuserid": "11111111-1111-1111-1111-111111111111",
+          "fullname": "Preview User",
+          "title": "Analyst",
+          "internalemailaddress": "preview.user@example.com",
+          "_businessunitid_value": { "id": "b0000000-0000-0000-0000-000000000001", "name": "Head Office" }
+        }
+      ]
+    },
+    "account": {
+      "nameField": "name",
+      "displayName": { "en": "Account", "fr": "Compte" },
+      "records": [
+        { "accountid": "a1000000-0000-0000-0000-000000000001", "name": "Air Test Ltd." },
+        { "accountid": "a1000000-0000-0000-0000-000000000002", "name": "Coastal Ferries Inc." },
+        { "accountid": "a1000000-0000-0000-0000-000000000009", "name": "Closed Account", "statecode": 1 }
+      ]
+    },
+    "contact": {
+      "nameField": "fullname",
+      "displayName": { "en": "Contact", "fr": "Contact" },
+      "records": [{ "contactid": "c1000000-0000-0000-0000-000000000001", "fullname": "Dana Example" }]
+    },
+    "task": {
+      "nameField": "subject",
+      "idField": "activityid",
+      "entitySet": "tasks",
+      "displayName": { "en": "Task", "fr": "Tâche" },
+      "records": []
+    }
+  },
+  "choices": {
+    "task.prioritycode": [
+      [0, "Low", "Basse"],
+      [1, "Normal", "Normale"],
+      [2, "High", "Haute"]
+    ]
+  },
+  "relationships": {}
+}

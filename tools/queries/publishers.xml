@@ -1,0 +1,11 @@
+<!-- Solution publishers: the unique name (no spaces) and prefix that flow solutions need.
+     Run: pnpm dv:q tools/queries/publishers.xml -->
+<fetch count="50">
+  <entity name="publisher">
+    <attribute name="uniquename" />
+    <attribute name="friendlyname" />
+    <attribute name="customizationprefix" />
+    <attribute name="customizationoptionvalueprefix" />
+    <order attribute="friendlyname" />
+  </entity>
+</fetch>

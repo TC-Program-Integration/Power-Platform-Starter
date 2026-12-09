@@ -1,0 +1,42 @@
+# Publishes a GitHub Release when a version tag is pushed, for example v1.2.0:
+#   pnpm version minor   (changes package.json and creates the tag)
+#   git push --follow-tags
+# It runs `pnpm release` (clean copy, every check, browser tests, build) and attaches the zip.
+# The tag must match the version in package.json.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Check and publish the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PW_CHANNEL: chromium
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: The tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm release
+      - id: notes
+        run: echo "file=release/$(node -p "require('./package.json').name")-$(node -p "require('./package.json').version").md" >> "$GITHUB_OUTPUT"
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: release/*.zip
+          body_path: ${{ steps.notes.outputs.file }}

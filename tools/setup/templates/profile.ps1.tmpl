@@ -1,0 +1,365 @@
+#region Basics
+# Performance / environment flags
+$env:POWERSHELL_UPDATECHECK = 'Off'
+$env:POWERSHELL_TELEMETRY_OPTOUT = '1'
+if ($PSVersionTable.PSVersion.Major -ge 7) {
+    $PSNativeCommandArgumentPassing = 'Standard'
+}
+
+$OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+$env:PYTHONUTF8 = '1'
+$DevRoot = Join-Path $HOME 'Dev'
+
+# Built-in aliases outrank functions, so drop the ones this profile redefines
+foreach ($a in 'h', 'gc', 'gcm', 'gl', 'gp') { Remove-Item "Alias:$a" -Force -ErrorAction SilentlyContinue }
+
+# Help: `h` lists everything defined in this profile
+$script:ProfileHelp = [ordered]@{}
+function Register-Help($group, $text) { $script:ProfileHelp[$group] = $text }
+function h {
+    "`nProfile shortcuts" | Write-Host -ForegroundColor Cyan
+    foreach ($k in $script:ProfileHelp.Keys) {
+        Write-Host ("  {0,-10}" -f $k) -NoNewline -ForegroundColor Yellow
+        Write-Host $script:ProfileHelp[$k]
+    }
+    Write-Host ''
+}
+#endregion
+
+#region PSReadLine
+# Windows PowerShell 5.1 legacy loader (PS 7+ includes modern PSReadLine 2.4+ natively)
+if ($PSVersionTable.PSVersion.Major -lt 7) {
+    $env:PSModulePath = (Join-Path $HOME '.config\powershell\Modules') + ';' + $env:PSModulePath
+    $newPsrl = Get-ChildItem (Join-Path $HOME '.config\powershell\Modules\PSReadLine') -Filter PSReadLine.psd1 -Recurse -ErrorAction SilentlyContinue |
+        Sort-Object { [version]$_.Directory.Name } -Descending | Select-Object -First 1
+    if (-not (Get-Module PSReadLine) -or (Get-Module PSReadLine).Version -lt [version]'2.2') {
+        if ($newPsrl) {
+            Remove-Module PSReadLine -Force -ErrorAction SilentlyContinue
+            Import-Module $newPsrl.FullName -Force
+        } else {
+            Import-Module PSReadLine
+        }
+    }
+}
+
+if ((Get-Module PSReadLine) -or (Get-Module -ListAvailable PSReadLine)) {
+    $psrlColors = @{
+        InlinePrediction = '#6c7086'
+        Command          = 'Cyan'
+        Parameter        = 'DarkGray'
+        String           = 'Green'
+        Operator         = 'Magenta'
+        Variable         = 'Yellow'
+        Number           = 'DarkYellow'
+        Comment          = 'DarkGray'
+        Error            = 'Red'
+    }
+    $psrlOptions = @{
+        HistorySearchCursorMovesToEnd = $true
+        HistoryNoDuplicates           = $true
+        MaximumHistoryCount           = 10000
+        BellStyle                     = 'None'
+        Colors                        = $psrlColors
+    }
+
+    if ((Get-Module PSReadLine).Version -ge [version]'2.2') {
+        try {
+            $psrlOptions['PredictionSource'] = 'History'
+            $psrlOptions['PredictionViewStyle'] = 'ListView'
+        } catch { }
+        Set-PSReadLineKeyHandler -Key F2 -Function SwitchPredictionView    # toggle inline / list
+        Set-PSReadLineKeyHandler -Key RightArrow -Function ForwardChar     # accept inline suggestion
+    }
+
+    Set-PSReadLineOption @psrlOptions
+    Set-PSReadLineKeyHandler -Key UpArrow   -Function HistorySearchBackward   # type "git c" then Up
+    Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+    Set-PSReadLineKeyHandler -Key Tab       -Function TabCompleteNext         # cycle through matches
+    Set-PSReadLineKeyHandler -Key Shift+Tab -Function TabCompletePrevious
+    Set-PSReadLineKeyHandler -Key Ctrl+Spacebar -Function MenuComplete        # full menu on demand
+    Set-PSReadLineKeyHandler -Key Ctrl+w    -Function BackwardKillWord
+}
+#endregion
+
+#region Navigation
+function .. { Set-Location .. }
+function ... { Set-Location ..\.. }
+function mkcd($p) { New-Item -ItemType Directory -Force $p | Out-Null; Set-Location $p }
+function dev { Set-Location $DevRoot }
+
+# proj <name>  : jump to a project in ~/Dev (tab-completes), no arg = ~/Dev
+function proj {
+    param([string]$Name)
+    if (-not $Name) { Set-Location $DevRoot; return }
+    $target = Join-Path $DevRoot $Name
+    if (Test-Path $target) { Set-Location $target } else { Write-Warning "No project '$Name' in $DevRoot" }
+}
+Register-ArgumentCompleter -CommandName proj -ParameterName Name -ScriptBlock {
+    param($cmd, $param, $word)
+    Get-ChildItem $DevRoot -Directory -ErrorAction SilentlyContinue |
+        Where-Object Name -like "$word*" |
+        ForEach-Object { [Management.Automation.CompletionResult]::new($_.Name, $_.Name, 'ParameterValue', $_.FullName) }
+}
+Register-Help 'nav' '.. | ... | dev | proj <name> | mkcd <dir> | ep (edit profile) | reload | which <cmd> | touch <file> | o [path] (open in Explorer)'
+
+function ep { code (Join-Path $HOME '.config\powershell\profile.ps1') }
+function reload { . $PROFILE; Write-Host 'Profile reloaded' -ForegroundColor Green }
+function which($n) { Get-Command $n -All | Select-Object Name, CommandType, Source, Version | Format-Table -AutoSize }
+function touch($f) { if (Test-Path $f) { (Get-Item $f).LastWriteTime = Get-Date } else { New-Item -ItemType File $f | Out-Null } }
+function o($p = '.') { Invoke-Item $p }
+#endregion
+
+#region Git
+function gs  { git status -sb @args }
+function gl  { git log --oneline --graph --decorate -n 20 @args }
+function gd  { git diff @args }
+function gds { git diff --staged @args }
+function ga  { git add @args }
+function gaa { git add -A }
+function gc  { git commit @args }
+function gcm { git commit -m ($args -join ' ') }                    # gcm fix the thing
+function gco { git checkout @args }
+function gsw { git switch @args }
+function gb  { git branch @args }
+function gp  { git push @args }
+function gpl { git pull --ff-only @args }
+function gf  { git fetch --all --prune }
+function gnew { param([Parameter(Mandatory)][string]$Name) git switch -c $Name }
+function gundo { git reset --soft HEAD~1 }                         # undo last commit, keep changes
+function gstash { git stash push -u -m ($args -join ' ') }
+function gwip { git add -A; git commit -m 'wip' --no-verify }
+# gclean: delete local branches already merged into the current/main branch
+function gclean {
+    git fetch --all --prune | Out-Null
+    $current = git branch --show-current
+    git branch --merged | ForEach-Object { $_.Trim() } |
+        Where-Object { $_ -and $_ -notmatch '^\*' -and $_ -notin @('main', 'master', 'develop', $current) } |
+        ForEach-Object { git branch -d $_ }
+}
+# repos: status of every git repo directly under ~/Dev
+function repos {
+    Get-ChildItem $DevRoot -Directory | Where-Object { Test-Path (Join-Path $_.FullName '.git') } | ForEach-Object {
+        $b = git -C $_.FullName branch --show-current
+        $dirty = (git -C $_.FullName status --porcelain | Measure-Object).Count
+        $ab = git -C $_.FullName rev-list --left-right --count '@{u}...HEAD' 2>$null
+        $behind, $ahead = if ($ab) { $ab -split '\s+' } else { '?', '?' }
+        [pscustomobject]@{ Repo = $_.Name; Branch = $b; Changed = $dirty; Ahead = $ahead; Behind = $behind }
+    } | Format-Table -AutoSize
+}
+Register-Help 'git' 'gs gl gd gds ga gaa gc gcm "msg" gco gsw gb gp gpl gf gnew <name> gundo gstash gwip gclean | repos (status of all ~/Dev repos)'
+#endregion
+
+#region pnpm / Node (Power Platform web resources)
+function p   { pnpm @args }
+function pi  { pnpm install @args }
+function pt  { pnpm test @args }
+function ptw { pnpm test:watch }
+function pb  { pnpm build @args }
+function pw  { pnpm watch }
+function pc  { pnpm check }                                         # what CI runs
+function pdev { pnpm dev }                                          # preview + docs
+function pf  { pnpm format }
+function pl  { pnpm lint:fix }
+function pty { pnpm type-check }
+function pnew { pnpm new:feature @args }
+
+# pr <script> : run a package.json script, tab-completes the script names
+function pr {
+    param([Parameter(Position = 0)][string]$Script, [Parameter(ValueFromRemainingArguments)]$Rest)
+    if (-not $Script) { pnpm run; return }
+    pnpm run $Script @Rest
+}
+Register-ArgumentCompleter -CommandName pr -ParameterName Script -ScriptBlock {
+    param($cmd, $param, $word)
+    $pkg = Join-Path (Get-Location) 'package.json'
+    if (-not (Test-Path $pkg)) { return }
+    (Get-Content $pkg -Raw | ConvertFrom-Json).scripts.PSObject.Properties.Name |
+        Where-Object { $_ -like "$word*" } |
+        ForEach-Object { [Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_) }
+}
+
+# killport <port> : stop whatever is listening (stuck preview server on 5600, etc.)
+function killport {
+    param([Parameter(Mandatory)][int]$Port)
+    $conns = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
+    if (-not $conns) { Write-Host "Nothing listening on $Port"; return }
+    $conns.OwningProcess | Sort-Object -Unique | ForEach-Object {
+        $proc = Get-Process -Id $_ -ErrorAction SilentlyContinue
+        if ($proc) { Write-Host "Stopping $($proc.ProcessName) ($($proc.Id))"; Stop-Process -Id $proc.Id -Force }
+    }
+}
+function ports { Get-NetTCPConnection -State Listen | Sort-Object LocalPort | ForEach-Object {
+        [pscustomobject]@{ Port = $_.LocalPort; PID = $_.OwningProcess; Process = (Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName }
+    } | Format-Table -AutoSize }
+# nuke-modules: clean reinstall of node_modules
+function nuke-modules { Remove-Item node_modules -Recurse -Force -ErrorAction SilentlyContinue; pnpm install }
+Register-Help 'pnpm' 'p pi pt ptw pb pw pc (check) pdev pf pl pty pnew | pr <script> (tab-completes) | killport <n> | ports | nuke-modules'
+#endregion
+
+#region Python / flows (uv)
+function uvs { uv sync }
+function uvr { uv run @args }
+function pyt { uv run python -m unittest discover -s flows -p 'test_*.py' }
+function pyfmt { uv run black flows; uv run ruff check flows --fix }
+Register-Help 'python' 'uvs (uv sync) | uvr <cmd> | pyt (flow tests) | pyfmt (black + ruff) | activate (find & activate venv)'
+#endregion
+
+#region Dataverse / Power Platform CLI
+function pacwho { pac auth list }
+function pacsel { param([Parameter(Mandatory)][int]$Index) pac auth select --index $Index }
+function pacorg { pac org who }
+# dvq "<fetchxml>" | dvq path\to\query.xml  -> runs the repo's dv:q tool
+function dvq { pnpm dv:q @args }
+function pacsol { pac solution list }
+Register-Help 'dataverse' 'pacwho (auth list) | pacsel <i> | pacorg | pacsol | dvq <fetchxml|file>'
+#endregion
+
+#region .NET / XrmToolBox
+function xbuild { param([string]$Only) Push-Location (Join-Path $DevRoot 'XrmTools'); try { if ($Only) { .\build-all.ps1 -Only $Only } else { .\build-all.ps1 } } finally { Pop-Location } }
+Register-ArgumentCompleter -CommandName xbuild -ParameterName Only -ScriptBlock {
+    param($cmd, $param, $word)
+    'WebResourcesManager', 'FlowsAsCode', 'CommandButtons' | Where-Object { $_ -like "$word*" } |
+        ForEach-Object { [Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_) }
+}
+function xtb { Start-Process (Join-Path $env:APPDATA 'MscrmTools\XrmToolBox') }   # open XrmToolBox data folder
+function xplugins { Invoke-Item (Join-Path $env:APPDATA 'MscrmTools\XrmToolBox\Plugins') }
+Register-Help 'xrm' 'xbuild [-Only WebResourcesManager|FlowsAsCode|CommandButtons] | xplugins (open plugins folder)'
+#endregion
+
+#region Claude / misc
+function cc  { claude @args }
+function ccc { claude --continue @args }
+function ip  { (Invoke-RestMethod 'https://api.ipify.org') }
+function guid { $g = [guid]::NewGuid().ToString(); Set-Clipboard $g; $g }       # new GUID, copied to clipboard
+function jsonp { param([Parameter(ValueFromPipeline)]$In) process { $In | ConvertFrom-Json | ConvertTo-Json -Depth 50 } }
+function envpath { $env:Path -split ';' | Where-Object { $_ } }
+Register-Help 'misc' 'cc / ccc (claude / continue) | guid (copies) | jsonp (pretty JSON from pipe) | envpath | ip'
+#endregion
+
+#region Virtualenv (original)
+function activate {
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+
+    # Common virtual environment activation paths
+    $paths = @(
+        ".\Scripts\Activate.ps1",
+        ".\.venv\Scripts\Activate.ps1",
+        ".\venv\Scripts\Activate.ps1",
+        ".\env\Scripts\Activate.ps1"
+    )
+
+    $activated = $false
+    foreach ($path in $paths) {
+        if (Test-Path $path) {
+            & $path
+            $activated = $true
+            break
+        }
+    }
+
+    if (-not $activated) {
+        Write-Warning "No virtual environment found (checked ./Scripts, ./.venv, ./venv, ./env)."
+    }
+}
+#endregion
+
+#region Prompt: path, git branch + dirty, last command time, venv
+function prompt {
+    $ok = $?
+    $last = Get-History -Count 1
+    $took = ''
+    if ($last) {
+        $t = $last.EndExecutionTime - $last.StartExecutionTime
+        if ($t.TotalSeconds -ge 2) { $took = ' {0:N1}s' -f $t.TotalSeconds }
+    }
+    $loc = (Get-Location).Path
+    if ($loc.StartsWith($HOME)) { $loc = '~' + $loc.Substring($HOME.Length) }
+
+    if ($env:VIRTUAL_ENV) { Write-Host "($(Split-Path $env:VIRTUAL_ENV -Leaf)) " -NoNewline -ForegroundColor DarkGray }
+    Write-Host $loc -NoNewline -ForegroundColor Cyan
+
+    $branch = git branch --show-current 2>$null
+    if ($LASTEXITCODE -eq 0 -and $null -ne $branch) {
+        if (-not $branch) { $branch = 'detached' }
+        $dirty = git status --porcelain -uno 2>$null
+        $mark = if ($dirty) { '*' } else { '' }
+        Write-Host " [$branch$mark]" -NoNewline -ForegroundColor $(if ($dirty) { 'Yellow' } else { 'Green' })
+    }
+    if ($took) { Write-Host $took -NoNewline -ForegroundColor DarkGray }
+    $global:LASTEXITCODE = 0
+    Write-Host ''
+    Write-Host '>' -NoNewline -ForegroundColor $(if ($ok) { 'Green' } else { 'Red' })
+    return ' '
+}
+#endregion
+
+#region fzf / ripgrep / zoxide (installed with scoop)
+if (Get-Command fzf -ErrorAction SilentlyContinue) {
+    $env:FZF_DEFAULT_OPTS = '--height 40% --layout=reverse --border'
+    if (Get-Command rg -ErrorAction SilentlyContinue) {
+        $env:FZF_DEFAULT_COMMAND = 'rg --files --hidden -g "!.git" -g "!node_modules" -g "!.venv"'
+    }
+
+    # Ctrl+R: fuzzy history search
+    Set-PSReadLineKeyHandler -Key Ctrl+r -ScriptBlock {
+        $hist = (Get-PSReadLineOption).HistorySavePath
+        $pick = Get-Content $hist | Select-Object -Unique | fzf --tac --no-sort --query ([string]$null)
+        if ($pick) {
+            [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
+            [Microsoft.PowerShell.PSConsoleReadLine]::Insert($pick)
+        }
+    }
+    # Ctrl+T: fuzzy-pick a file and insert its path
+    Set-PSReadLineKeyHandler -Key Ctrl+t -ScriptBlock {
+        $pick = fzf
+        if ($pick) { [Microsoft.PowerShell.PSConsoleReadLine]::Insert($pick) }
+    }
+
+    # gsf: pick a branch to switch to
+    function gsf {
+        $b = git branch --all --format='%(refname:short)' | ForEach-Object { $_ -replace '^origin/', '' } | Sort-Object -Unique | fzf
+        if ($b) { git switch $b }
+    }
+    # prf: pick a package.json script and run it
+    function prf {
+        if (-not (Test-Path package.json)) { Write-Warning 'No package.json here'; return }
+        $s = (Get-Content package.json -Raw | ConvertFrom-Json).scripts.PSObject.Properties.Name | fzf
+        if ($s) { pnpm run $s }
+    }
+    # fe: pick a file and open it in VS Code
+    function fe { $f = fzf; if ($f) { code $f } }
+    Register-Help 'fzf' 'Ctrl+R history | Ctrl+T file path | gsf (switch branch) | prf (run script) | fe (open file in code)'
+}
+
+if (Get-Command rg -ErrorAction SilentlyContinue) {
+    function rgf { rg --hidden -g '!.git' -g '!node_modules' -g '!.venv' -g '!pnpm-lock.yaml' @args }   # rgf "pattern"
+    Register-Help 'search' 'rgf <pattern> (ripgrep, skips node_modules/.venv/lockfile)'
+}
+
+# Starship replaces the prompt above (config: ~\.config\starship.toml); the built-in prompt stays as fallback
+# Uses self-invalidating cache in ~/.config/powershell/cache for sub-15ms startup
+$cmdStarship = Get-Command starship -ErrorAction SilentlyContinue
+if ($cmdStarship) {
+    $env:STARSHIP_CONFIG = Join-Path $HOME '.config\starship.toml'
+    $starshipCache = Join-Path $HOME '.config\powershell\cache\starship-init.ps1'
+    if (-not (Test-Path $starshipCache) -or ((Get-Item $cmdStarship.Source).LastWriteTimeUtc -gt (Get-Item $starshipCache).LastWriteTimeUtc)) {
+        $cacheDir = Split-Path $starshipCache
+        if (-not (Test-Path $cacheDir)) { New-Item -ItemType Directory -Path $cacheDir -Force | Out-Null }
+        & $cmdStarship.Source init powershell --print-full-init | Out-File -FilePath $starshipCache -Encoding utf8
+    }
+    . $starshipCache
+}
+
+# Must stay last: zoxide wraps the prompt function defined above
+$cmdZoxide = Get-Command zoxide -ErrorAction SilentlyContinue
+if ($cmdZoxide) {
+    $zoxideCache = Join-Path $HOME '.config\powershell\cache\zoxide-init.ps1'
+    if (-not (Test-Path $zoxideCache) -or ((Get-Item $cmdZoxide.Source).LastWriteTimeUtc -gt (Get-Item $zoxideCache).LastWriteTimeUtc)) {
+        $cacheDir = Split-Path $zoxideCache
+        if (-not (Test-Path $cacheDir)) { New-Item -ItemType Directory -Path $cacheDir -Force | Out-Null }
+        & $cmdZoxide.Source init powershell | Out-File -FilePath $zoxideCache -Encoding utf8
+    }
+    . $zoxideCache
+    Register-Help 'zoxide' 'z <partial name> jumps to frequently used folders | zi (interactive)'
+}
+#endregion

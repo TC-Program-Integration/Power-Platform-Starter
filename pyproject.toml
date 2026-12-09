@@ -1,0 +1,65 @@
+[project]
+name = "pp-starter-react"
+version = "1.0.0"
+description = "Power Platform starter (React): Power Automate flows as code."
+requires-python = ">=3.10"
+# flowkit, the package that builds the flows (power-flowkit on PyPI, imported as flowkit); it needs nothing else.
+dependencies = ["power-flowkit==2.5.1"]
+
+[dependency-groups]
+# Checks that run before a change is pushed: formatting, lint, types.
+dev = [
+  "black==26.5.1",
+  "pyright==1.1.414",
+  "ruff>=0.15",
+]
+
+[tool.uv]
+# An application, not a library: uv installs the groups, there is nothing to build.
+package = false
+default-groups = ["dev"]
+
+[tool.black]
+line-length = 120
+target-version = ["py310"]
+
+[tool.pyright]
+include = ["flows"]
+exclude = ["flows/out", "**/.venv", "**/__pycache__"]
+extraPaths = ["flows"]
+pythonVersion = "3.10"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["flows/out"]
+
+[tool.ruff.lint]
+select = [
+  "E",    # pycodestyle errors
+  "W",    # pycodestyle warnings
+  "F",    # pyflakes: unused imports, undefined names
+  "I",    # isort: import order
+  "B",    # bugbear: likely bugs
+  "UP",   # pyupgrade: modern syntax
+  "SIM",  # simplifications
+  "C4",   # comprehensions
+  "RUF",  # ruff's own rules
+  "D",    # docstrings: every module, class, function and method needs one
+]
+ignore = [
+  "E501",  # line length is Black's job (it leaves long strings alone on purpose)
+  "D401",  # "imperative mood" would rewrite docstrings that read well as they are
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+# The script puts flows/ on sys.path first, then imports from it.
+"flows/build-all.py" = ["E402"]
+# Tests are named after what they check; their docstrings would repeat the name.
+"flows/tests/**" = ["D102", "D103"]

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<WebResourcesManagerLinks>
+  <BuildCommand>pnpm build</BuildCommand>
+  <Folders />
+  <Links>
+    <Link Name="pidev_quick_task_command.js" Path="dist/pidev_quick_task_command.js" />
+    <Link Name="pidev_quick_task_page.css" Path="dist/pidev_quick_task_page.css" />
+    <Link Name="pidev_quick_task_page.html" Path="dist/pidev_quick_task_page.html" />
+    <Link Name="pidev_quick_task_page.js" Path="dist/pidev_quick_task_page.js" />
+  </Links>
+</WebResourcesManagerLinks>

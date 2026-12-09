@@ -1,0 +1,13 @@
+<!-- The latest records of a table, to see real values while writing code or mock data.
+     Change the table and columns, then:
+     Run: pnpm dv:q tools/queries/recent-records.xml -->
+<fetch count="10">
+  <entity name="task">
+    <attribute name="subject" />
+    <attribute name="prioritycode" />
+    <attribute name="scheduledend" />
+    <attribute name="regardingobjectid" />
+    <attribute name="createdon" />
+    <order attribute="createdon" descending="true" />
+  </entity>
+</fetch>

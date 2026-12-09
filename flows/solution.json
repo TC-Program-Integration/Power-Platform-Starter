@@ -1,0 +1,12 @@
+{
+  "_readme": "The solution every flow in flows/<name>/flow.py is packaged in. publisher is the publisher's UNIQUE name (no spaces): pnpm dv:q tools/queries/publishers.xml. Bump version before each import to prod.",
+  "uniqueName": "MyProjectFlows",
+  "displayName": "My project flows",
+  "displayNameFr": "Flux de mon projet",
+  "publisher": "MyPublisher",
+  "publisherDisplayName": "My publisher",
+  "publisherDisplayNameFr": "Mon éditeur",
+  "prefix": "pidev",
+  "optionPrefix": 10000,
+  "version": "1.0.0.0"
+}

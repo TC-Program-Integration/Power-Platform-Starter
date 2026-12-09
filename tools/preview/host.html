@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Preview: __FEATURE__</title>
+    <link rel="stylesheet" href="/host.css" />
+  </head>
+  <body>
+    <div class="bar">
+      <strong>__FEATURE__</strong>
+      <label id="previewUserLabel" hidden
+        >Preview as
+        <select id="previewUser"></select
+      ></label>
+      <label
+        >Language
+        <select id="previewLanguage">
+          <option value="1033">English (1033)</option>
+          <option value="1036">Français (1036)</option>
+        </select></label
+      >
+      <label><input id="hubMode" type="checkbox" /> No source record</label>
+      <label
+        >Opened from
+        <select id="sourceTable"></select
+      ></label>
+      <select id="sourceRecord"></select>
+      <button id="openPage" type="button">Open page</button>
+      <div class="note">
+        Mock data from __DATA_FILE__. Nothing is saved: writes appear in the log and the terminal. The page reloads when
+        you save a file.
+      </div>
+    </div>
+    <main>
+      <iframe id="pageFrame" title="Page"></iframe>
+      <pre id="log">Writes and alerts appear here.</pre>
+    </main>
+    <script>
+      window.mockData = __MOCK_DATA__;
+      // A data file can ask the stand-in to remember what a page writes (see mock-persist.js).
+      window.mockPersist = window.mockData.persist === true;
+      window.previewLog = (title, detail) => {
+        const log = document.getElementById("log");
+        if (log.dataset.used !== "1") {
+          log.textContent = "";
+          log.dataset.used = "1";
+        }
+        log.textContent += `[${new Date().toLocaleTimeString()}] ${title}\n${detail === undefined ? "" : JSON.stringify(detail, null, 2) + "\n"}\n`;
+        log.scrollTop = log.scrollHeight;
+      };
+    </script>
+    <script src="/mock-query.js"></script>
+    <script src="/mock-persist.js"></script>
+    <script src="/mock-xrm.js"></script>
+    <script>
+      const feature = "__FEATURE__";
+      const params = new URLSearchParams(location.search);
+      const langParam = params.get("lang");
+      if (langParam === "fr" || langParam === "1036") window.mockData.user.languageId = 1036;
+      else if (langParam === "en" || langParam === "1033") window.mockData.user.languageId = 1033;
+      const languageSelect = document.getElementById("previewLanguage");
+      languageSelect.value = String(window.mockData.user.languageId === 1036 ? 1036 : 1033);
+      const tables = window.mockData.sources || Object.keys(window.mockData.tables);
+      const tableSelect = document.getElementById("sourceTable");
+      const recordSelect = document.getElementById("sourceRecord");
+      const frame = document.getElementById("pageFrame");
+      const hubMode = document.getElementById("hubMode");
+      hubMode.checked = params.get("hub") === "1";
+      tableSelect.append(...tables.map((t) => new Option(t, t)));
+      const fillRecords = () => {
+        const entry = window.mockData.tables[tableSelect.value] || { records: [] };
+        const idField = entry.idField || `${tableSelect.value}id`;
+        recordSelect.replaceChildren(
+          ...entry.records.map((r) => new Option(r[entry.nameField] || "(no name)", r[idField])),
+        );
+      };
+      const openPage = () => {
+        if (hubMode.checked) {
+          frame.src = `/features/${feature}/page.html`;
+          return;
+        }
+        const data = new URLSearchParams({ table: tableSelect.value, id: recordSelect.value });
+        frame.src = `/features/${feature}/page.html?data=${encodeURIComponent(data.toString())}`;
+      };
+      hubMode.addEventListener("change", openPage);
+      languageSelect.addEventListener("change", () => {
+        window.mockData.user.languageId = Number(languageSelect.value);
+        try {
+          localStorage.removeItem("pp-language");
+        } catch {}
+        openPage();
+      });
+      const previewUsers = window.mockData.previewUsers || [];
+      if (previewUsers.length) {
+        const userSelect = document.getElementById("previewUser");
+        document.getElementById("previewUserLabel").hidden = false;
+        userSelect.append(...previewUsers.map((user) => new Option(user.fullname, user.id)));
+        userSelect.value = window.mockData.user.id;
+        userSelect.addEventListener("change", () => {
+          window.mockData.user = previewUsers.find((user) => user.id === userSelect.value);
+          languageSelect.value = String(window.mockData.user.languageId === 1036 ? 1036 : 1033);
+          openPage();
+        });
+      }
+      tableSelect.addEventListener("change", fillRecords);
+      document.getElementById("openPage").addEventListener("click", openPage);
+      // ?table=&id= opens a given record directly (the browser tests use this)
+      // (a table that is not listed under "sources" in the mock data is added, e.g. the generated feature's "account")
+      const wanted = params.get("table");
+      if (wanted && !tables.includes(wanted)) tableSelect.append(new Option(wanted, wanted));
+      if (wanted) tableSelect.value = wanted;
+      fillRecords();
+      if (params.get("id")) recordSelect.value = params.get("id");
+      if (langParam) {
+        try {
+          localStorage.removeItem("pp-language");
+        } catch {}
+      }
+      openPage();
+      new EventSource("/__reload").addEventListener("reload", () => frame.contentWindow?.location.reload());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+.qt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-gap);
+}
+.qt-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.qt-note {
+  margin: 0;
+  color: var(--pp-muted);
+}

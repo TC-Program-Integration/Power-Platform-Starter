@@ -1,0 +1,15 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "vitest.explorer",
+    "ms-playwright.playwright",
+    "microsoft-IsvExpTools.powerplatform-vscode",
+    "ms-python.python",
+    "ms-python.black-formatter",
+    "charliermarsh.ruff",
+    "ms-pyright.pyright",
+    "editorconfig.editorconfig",
+    "fabiospampinato.vscode-highlight"
+  ]
+}

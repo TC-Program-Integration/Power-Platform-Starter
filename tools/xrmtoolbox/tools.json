@@ -1,0 +1,47 @@
+{
+  "_readme": "XrmToolBox tools configured for this project. Public tools (private: false) download without GitHub sign-in; private tools require 'gh auth login' or $env:GH_TOKEN. Add tools/xrmtoolbox/tools.local.json (gitignored) to append, override, or disable ('enabled': false) tools locally.",
+  "tools": [
+    {
+      "name": "Flows as Code",
+      "repo": "TC-Program-Integration/FlowsAsCode",
+      "private": false,
+      "files": ["FlowsAsCode.dll"]
+    },
+    {
+      "name": "Command Buttons",
+      "repo": "TC-Program-Integration/CommandButtons",
+      "private": false,
+      "files": ["CommandButtons.dll"]
+    },
+    {
+      "name": "Schema as Code",
+      "repo": "TC-Program-Integration/SchemaAsCode",
+      "private": false,
+      "files": ["SchemaAsCode.dll"]
+    },
+    {
+      "name": "OrgChart Manager Sync",
+      "repo": "TC-Program-Integration/OrgChartManagerSync",
+      "private": true,
+      "files": ["OrgChartManagerSync.dll"]
+    },
+    {
+      "name": "Solution Delta",
+      "repo": "TC-Program-Integration/SolutionDelta",
+      "private": false,
+      "files": ["SolutionDelta.dll"]
+    },
+    {
+      "name": "Web Resources Manager",
+      "repo": "TC-Program-Integration/WebResourcesManager",
+      "private": false,
+      "files": [
+        "MscrmTools.WebresourcesManager.dll",
+        "Fizzler.dll",
+        "Yahoo.Yui.Compressor.dll",
+        "Svg.dll",
+        "EcmaScript.NET.dll"
+      ]
+    }
+  ]
+}

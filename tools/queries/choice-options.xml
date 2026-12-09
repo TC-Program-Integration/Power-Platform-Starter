@@ -1,0 +1,17 @@
+<!-- The options of a choice column (value and label). Change the column name, then:
+     Run: pnpm dv:q tools/queries/choice-options.xml
+     Several tables can share a column name; add an objecttypecode condition (from
+     table-names.xml) to pick one. -->
+<fetch count="100">
+  <entity name="stringmap">
+    <attribute name="attributename" />
+    <attribute name="attributevalue" />
+    <attribute name="langid" />
+    <attribute name="value" />
+    <attribute name="objecttypecode" />
+    <filter>
+      <condition attribute="attributename" operator="eq" value="prioritycode" />
+    </filter>
+    <order attribute="attributevalue" />
+  </entity>
+</fetch>

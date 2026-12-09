@@ -1,0 +1,7 @@
+# Prettier wants LF ("endOfLine" in .prettierrc.json): check text files out with LF on Windows
+# too, whatever core.autocrlf says, so a fresh clone passes pnpm check.
+* text=auto eol=lf
+
+# cmd.exe needs CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
