@@ -20,12 +20,6 @@
       "files": ["SchemaAsCode.dll"]
     },
     {
-      "name": "OrgChart Manager Sync",
-      "repo": "TC-Program-Integration/OrgChartManagerSync",
-      "private": true,
-      "files": ["OrgChartManagerSync.dll"]
-    },
-    {
       "name": "Solution Delta",
       "repo": "TC-Program-Integration/SolutionDelta",
       "private": false,
