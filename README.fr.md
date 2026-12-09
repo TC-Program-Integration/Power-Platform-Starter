@@ -36,8 +36,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 ```
 
-La marche à suivre complète, le diagnostic `-Doctor` et la réparation par outil sont détaillés dans
-**[Installer et se connecter](https://tc-program-integration.github.io/docs/fr/guide/2-set-up/01-install/)**.
+La documentation complète de `@tc-program-integration/power-kit`, de `power-flowkit` et des outils XrmToolBox se trouve dans **[Outils libres](https://tc-program-integration.github.io/docs/fr/tools/)**. Vous pouvez aussi exécuter `.\setup.cmd -Doctor` pour vérifier votre environnement local.
 
 ## Commandes courantes
 
@@ -67,14 +66,11 @@ pnpm check:all                               # toutes les vérifications + tests
 
 ## Documentation
 
-Commencez par **[le guide en français](https://tc-program-integration.github.io/docs/fr/guide/)** : ce que vous construisez, la boucle quotidienne et quelle page
-répond à quelle question (la documentation vit dans le dépôt TC-Program-Integration/docs). Lors d'une première lecture, suivez cet ordre :
+Consultez la documentation publique sur **[tc-program-integration.github.io/docs/fr/tools/](https://tc-program-integration.github.io/docs/fr/tools/)** :
 
-1. [Apprendre](https://tc-program-integration.github.io/docs/fr/guide/1-learn/01-power-platform/) : Power Platform, fonctionnement du projet, React dans une ressource web
-2. [Installation](https://tc-program-integration.github.io/docs/fr/guide/2-set-up/01-install/) : installer et se connecter ; [démarrer un nouveau projet](https://tc-program-integration.github.io/docs/fr/guide/2-set-up/02-start-a-new-project/)
-3. [Première fonctionnalité](https://tc-program-integration.github.io/docs/fr/guide/3-first-feature/first-feature/), puis [Construire](https://tc-program-integration.github.io/docs/fr/guide/4-build/build-a-feature/)
-   ([Bilinguisme](https://tc-program-integration.github.io/docs/fr/guide/4-build/bilingual-english-french/)), [Flux](https://tc-program-integration.github.io/docs/fr/guide/5-flows/build-a-flow/),
-   [Livrer](https://tc-program-integration.github.io/docs/fr/guide/6-ship/deploy/) et [Maintenir](https://tc-program-integration.github.io/docs/fr/guide/7-maintain/maintain-the-kit-and-docs/)
+1. [`@tc-program-integration/power-kit`](https://tc-program-integration.github.io/docs/fr/tools/libraries/power-kit/) : API Core (`@core`), kit UI React bilingue (`@ui` + [vitrine interactive](https://tc-program-integration.github.io/docs/fr/tools/libraries/power-kit/showcase/)) et DSL de schéma (`@schema-dsl`)
+2. [`power-flowkit`](https://tc-program-integration.github.io/docs/fr/tools/libraries/power-flowkit/) : DSL Python, [livre de recettes](https://tc-program-integration.github.io/docs/fr/tools/libraries/power-flowkit/cookbook/), vérificateur statique (`check()`) et empaqueteur de solution `.zip`
+3. [CLI XrmToolBox (`xtb`)](https://tc-program-integration.github.io/docs/fr/tools/xrmtoolbox-cli/overview/) et greffons : [Schema as Code](https://tc-program-integration.github.io/docs/fr/tools/plugins/schema-as-code/), [Web Resources Manager](https://tc-program-integration.github.io/docs/fr/tools/plugins/web-resources-manager/), [Command Buttons](https://tc-program-integration.github.io/docs/fr/tools/plugins/command-buttons/), [Flows as Code](https://tc-program-integration.github.io/docs/fr/tools/plugins/flows-as-code/) et [Solution Delta](https://tc-program-integration.github.io/docs/fr/tools/plugins/solution-delta/)
 
 ## Licence
 
