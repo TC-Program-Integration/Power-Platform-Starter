@@ -40,8 +40,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
 ```
 
-The full walkthrough, the `-Doctor` check, and per-tool repair are in
-**[Install and sign in](https://tc-program-integration.github.io/docs/guide/2-set-up/01-install/)**.
+Documentation for `@tc-program-integration/power-kit`, `power-flowkit`, and the XrmToolBox CLI/plugins lives in **[Open-source tools](https://tc-program-integration.github.io/docs/tools/)**. You can also run `.\setup.cmd -Doctor` to verify local tooling.
 
 ## Everyday commands
 
@@ -70,14 +69,11 @@ pnpm check:all                              # every check, plus the browser test
 
 ## Documentation
 
-Start at **[the guide](https://tc-program-integration.github.io/docs/guide/)**: what you build, the daily loop, and
-which page answers which question. The docs live in the TC-Program-Integration/docs repo. The first time, read in
-this order:
+See the public documentation at **[tc-program-integration.github.io/docs/tools/](https://tc-program-integration.github.io/docs/tools/)**:
 
-1. [Learn](https://tc-program-integration.github.io/docs/guide/1-learn/01-power-platform/): Power Platform, how the project works, React in a web resource
-2. [Set up](https://tc-program-integration.github.io/docs/guide/2-set-up/01-install/): install and sign in; [start a new project](https://tc-program-integration.github.io/docs/guide/2-set-up/02-start-a-new-project/)
-3. [Your first feature](https://tc-program-integration.github.io/docs/guide/3-first-feature/first-feature/), then [Build](https://tc-program-integration.github.io/docs/guide/4-build/build-a-feature/),
-   [Flows](https://tc-program-integration.github.io/docs/guide/5-flows/build-a-flow/), [Ship](https://tc-program-integration.github.io/docs/guide/6-ship/deploy/) and [Maintain](https://tc-program-integration.github.io/docs/guide/7-maintain/update-the-kit/)
+1. [`@tc-program-integration/power-kit`](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/): Core API (`@core`), React UI kit (`@ui` + [live showcase](https://tc-program-integration.github.io/docs/tools/libraries/power-kit/showcase/)), and Schema DSL (`@schema-dsl`)
+2. [`power-flowkit`](https://tc-program-integration.github.io/docs/tools/libraries/power-flowkit/): Python DSL, [cookbook](https://tc-program-integration.github.io/docs/tools/libraries/power-flowkit/cookbook/), static checker (`check()`), and solution `.zip` builder
+3. [XrmToolBox CLI (`xtb`)](https://tc-program-integration.github.io/docs/tools/xrmtoolbox-cli/overview/) & plugins: [Schema as Code](https://tc-program-integration.github.io/docs/tools/plugins/schema-as-code/), [Web Resources Manager](https://tc-program-integration.github.io/docs/tools/plugins/web-resources-manager/), [Command Buttons](https://tc-program-integration.github.io/docs/tools/plugins/command-buttons/), [Flows as Code](https://tc-program-integration.github.io/docs/tools/plugins/flows-as-code/), and [Solution Delta](https://tc-program-integration.github.io/docs/tools/plugins/solution-delta/)
 
 ## License
 
