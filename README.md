@@ -7,6 +7,11 @@ app and **Power Automate flows** around it, in TypeScript and Python, with tests
 without Dataverse. The dialogs are drawn with **React** and bundled by esbuild into ordinary web
 resources.
 
+Use **Use this template** on GitHub (or clone this repository) to start a new project with the
+full toolchain pre-wired. If you only want the standalone packages without the full starter, install
+[`@tc-program-integration/power-kit`](https://www.npmjs.com/package/@tc-program-integration/power-kit) (npm)
+or [`power-flowkit`](https://pypi.org/project/power-flowkit/) (PyPI) directly.
+
 ## From a brand-new Windows laptop
 
 You need **Windows 10 or 11** with **PowerShell** (built in) and an internet connection. Nothing
@@ -73,3 +78,7 @@ this order:
 2. [Set up](https://tc-program-integration.github.io/docs/guide/2-set-up/01-install/): install and sign in; [start a new project](https://tc-program-integration.github.io/docs/guide/2-set-up/02-start-a-new-project/)
 3. [Your first feature](https://tc-program-integration.github.io/docs/guide/3-first-feature/first-feature/), then [Build](https://tc-program-integration.github.io/docs/guide/4-build/build-a-feature/),
    [Flows](https://tc-program-integration.github.io/docs/guide/5-flows/build-a-flow/), [Ship](https://tc-program-integration.github.io/docs/guide/6-ship/deploy/) and [Maintain](https://tc-program-integration.github.io/docs/guide/7-maintain/update-the-kit/)
+
+## License
+
+MIT. See [LICENSE](LICENSE).

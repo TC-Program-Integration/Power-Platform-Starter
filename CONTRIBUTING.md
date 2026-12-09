@@ -13,7 +13,7 @@ Thanks for working on this project. This guide covers how changes get in.
 
 - Run `pnpm check` (format, lint, types, tests, flows, docs). CI runs the same checks.
 - Use `pnpm dev` for preview, docs and tests together.
-- See `docs/index.md` for the full guide.
+- See the [official guide](https://tc-program-integration.github.io/docs/guide/) for the full walkthrough.
 
 - Do not commit secrets, tokens, environment URLs with credentials, or real personal data.
 - Keep generated output (build folders, `.out`, `dist`) out of git unless the project says otherwise.

@@ -26,7 +26,7 @@ const pnpmCommands = new Set(
     " ",
   ),
 );
-/** Commands of tools the docs describe but that live in their own repository (the OrgChart Sync tool). */
+/** Command prefixes of standalone tools documented in the guide outside this repository. */
 const otherRepositories = ["orgchart"];
 const skipDirs = new Set(["node_modules", "public", "theme", "out", ".venv", "__pycache__"]);
 

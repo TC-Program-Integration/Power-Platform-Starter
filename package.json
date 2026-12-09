@@ -2,6 +2,7 @@
   "name": "pp-starter-react",
   "version": "2.6.1",
   "private": true,
+  "license": "MIT",
   "description": "Starter for Power Apps model-driven web resources (React) and Power Automate flows: shared core, React UI kit, feature scaffold, local preview, tests and flow kit.",
   "type": "module",
   "packageManager": "pnpm@10.18.0",
