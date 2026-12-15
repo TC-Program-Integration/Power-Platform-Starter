@@ -13,8 +13,8 @@ importers:
   .:
     dependencies:
       '@tc-program-integration/power-kit':
-        specifier: ^2.5.0
-        version: 2.5.0(@types/xrm@9.0.97)(chart.js@4.5.1)(react-big-calendar@1.20.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: ^2.5.2
+        version: 2.5.2(@types/xrm@9.0.97)(chart.js@4.5.1)(react-big-calendar@1.20.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       chart.js:
         specifier: ^4.5.1
         version: 4.5.1
@@ -617,8 +617,9 @@ packages:
     resolution: {integrity: sha512-TeheYy0ILzBEI/CO55CP6zJCSdSWeRtGnHy8U8dWSUH4I68iqTsy7HkMktR4xakThc9jotkPQUXT4ITdbV7cHA==}
     engines: {node: '>=18'}
 
-  '@tc-program-integration/power-kit@2.5.0':
-    resolution: {integrity: sha512-743b9loP0lWWt2ZlXpSAOEZobX4xPrQWJ5vKiTKBqNhxOE5AzoXeojSYolG0VSXGU5/mIYvOQe2eYpLXGtnCQg==}
+  '@tc-program-integration/power-kit@2.5.2':
+    resolution: {integrity: sha512-V2kBjluO70W8j/64ZIsMl7KlYmxlQbNFrAW4M+5i69fHCwJ5qtbmVQxJUKLeb28IyUhaw/w8n/LW4tcfcM+Psg==}
+    engines: {node: '>=24 <25'}
     peerDependencies:
       '@types/xrm': ^9.0.97
       chart.js: ^4.5.1
@@ -627,6 +628,14 @@ packages:
       react-dom: ^19.3.0
     peerDependenciesMeta:
       '@types/xrm':
+        optional: true
+      chart.js:
+        optional: true
+      react:
+        optional: true
+      react-big-calendar:
+        optional: true
+      react-dom:
         optional: true
 
   '@testing-library/dom@10.4.2':
@@ -2656,14 +2665,13 @@ snapshots:
 
   '@sindresorhus/base62@1.0.0': {}
 
-  '@tc-program-integration/power-kit@2.5.0(@types/xrm@9.0.97)(chart.js@4.5.1)(react-big-calendar@1.20.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
-    dependencies:
+  '@tc-program-integration/power-kit@2.5.2(@types/xrm@9.0.97)(chart.js@4.5.1)(react-big-calendar@1.20.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+    optionalDependencies:
+      '@types/xrm': 9.0.97
       chart.js: 4.5.1
       react: 19.3.0
       react-big-calendar: 1.20.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react-dom: 19.3.0(react@19.3.0)
-    optionalDependencies:
-      '@types/xrm': 9.0.97
 
   '@testing-library/dom@10.4.2':
     dependencies:
