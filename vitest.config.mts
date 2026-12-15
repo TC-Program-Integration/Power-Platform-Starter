@@ -30,6 +30,7 @@ export default defineConfig({
     restoreMocks: true,
     // `pnpm check` runs coverage, flows and docs concurrently; 5s is too short under full CPU load on Windows.
     testTimeout: 15_000,
+    hookTimeout: 15_000,
     // Builds the jsdom environment once per worker instead of once per file (about 4x faster),
     // while each test file still runs in its own context.
     pool: "vmThreads",

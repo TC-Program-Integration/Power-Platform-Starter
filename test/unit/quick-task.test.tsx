@@ -10,7 +10,7 @@ import { Ids, installMockDataverse, type MockDataverse, openWithRecord } from ".
 
 // The page's showcase draws charts, and jsdom has no canvas.
 vi.mock("chart.js", async () => (await import("../helpers/fakeChartJs")).fakeChartJs);
-vi.setConfig({ testTimeout: 30_000 });
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 const valid = { subject: "Follow up", description: "", dueDate: null, priority: null };
 
