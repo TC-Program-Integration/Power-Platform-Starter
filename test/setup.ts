@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach } from "vitest";
 
 // A git hook (pre-push runs pnpm check) passes GIT_DIR and its kin, and in a worktree they point at the real
@@ -20,6 +20,9 @@ for (const name of [
 if (typeof document !== "undefined" && !("elementFromPoint" in document)) {
   Object.defineProperty(document, "elementFromPoint", { value: () => null, configurable: true });
 }
+
+// Under full-suite CPU load on Windows, Testing Library's 1 s async default can time out even when Vitest allows 15 s.
+configure({ asyncUtilTimeout: 5_000 });
 
 // Unmount what a test rendered, so the next one starts on an empty document.
 afterEach(() => {

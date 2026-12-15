@@ -44,3 +44,6 @@ export const teamCells = (row: string) => [...screen.getByRole("group", { name: 
 
 /** A drag event's data: the page only reads that it exists. */
 export const dataTransfer = { setData: () => undefined, effectAllowed: "" };
+
+/** Fresh drag payload per interaction so effectAllowed and dropEffect never leak across drags. */
+export const createDataTransfer = () => ({ setData: () => undefined, effectAllowed: "", dropEffect: "" });
