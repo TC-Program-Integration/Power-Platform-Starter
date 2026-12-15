@@ -4,7 +4,10 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import zlib from "node:zlib";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// Spawns git while pnpm check runs coverage and TypeScript checks concurrently on Windows.
+vi.setConfig({ testTimeout: 60_000 });
 
 interface Entry {
   name: string;
