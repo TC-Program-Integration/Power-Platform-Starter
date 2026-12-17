@@ -53,6 +53,7 @@
     "tools/xrmtoolbox/tools.local.json"
   ],
   "packageJson": {
+    "simple-git-hooks": ["pre-commit", "pre-push"],
     "scripts": [
       "build",
       "watch",
