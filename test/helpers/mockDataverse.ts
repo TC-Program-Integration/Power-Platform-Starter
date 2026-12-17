@@ -13,7 +13,7 @@ import { Metadata } from "@core";
 import { metadataResponse } from "../../tools/preview/mock-metadata.mjs";
 
 const fixtureFile = path.resolve("test/fixtures/mock-data.json");
-const mockSources = ["mock-query.js", "mock-persist.js", "mock-xrm.js"].map((file) =>
+const mockSources = ["mock-filter.js", "mock-query.js", "mock-persist.js", "mock-xrm.js"].map((file) =>
   fs.readFileSync(path.resolve("tools/preview", file), "utf8"),
 );
 

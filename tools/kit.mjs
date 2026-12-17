@@ -110,7 +110,7 @@ if (fs.existsSync(path.join(source, ".git"))) {
       );
       process.exit(1);
     }
-  } catch {}
+  } catch {} // not a readable git checkout: the branch check is skipped
 }
 const sourceKit = readKit(source);
 if (!sourceKit?.include) {
@@ -148,7 +148,7 @@ if (!dryRun) {
         cwd: projectDir,
         stdio: "ignore",
       });
-    } catch {}
+    } catch {} // formatting is a courtesy: the commit hook formats them anyway
   }
 }
 const count = (name) => actions.filter((a) => a.action === name).length;

@@ -30,6 +30,7 @@ export default defineConfig(
       "test/.report/**",
       "test/.results/**",
       "tools/templates/**",
+      "tools/.out/**",
       // Root configs are outside every tsconfig the type-aware rules use; tsc -p test checks them
       "vitest*.mts",
       "playwright.config.ts",
@@ -122,6 +123,16 @@ export default defineConfig(
       "@typescript-eslint/no-unsafe-enum-assignment": "off",
       "@typescript-eslint/no-deprecated": "off",
     },
+  },
+  {
+    // Tools: plain JavaScript run by Node (and the preview's browser stand-ins), outside every tsconfig, so the
+    // recommended rules apply without type information.
+    files: ["tools/**/*.{mjs,js}"],
+    extends: [tseslint.configs.disableTypeChecked],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+    // `x == null` (null or undefined) is the plain JavaScript idiom here; every other comparison stays strict.
+    // An empty catch is a best-effort step (formatting, an optional check), with its reason in a trailing comment.
+    rules: { eqeqeq: ["error", "smart"], "no-empty": ["error", { allowEmptyCatch: true }] },
   },
   prettier,
 );

@@ -63,10 +63,11 @@ const importable = (name: string) => /^[A-Za-z_]\w*$/.test(name);
 
 /**
  * The shared guide's pages, in the docs repo (TC-Program-Integration/docs): `DOCS_DIR`, or the repo checked out next
- * to this one. Without either, only README.md and CLAUDE.md are read.
+ * to this one. Without either, only README.md and CLAUDE.md are read; CI sets DOCS_DIR, so a guide that moved fails
+ * there instead of passing with no page read.
  */
 const docsRepo = path.resolve(process.env.DOCS_DIR ?? "../docs");
-const guideDir = path.join(docsRepo, "src/content/docs/guide");
+const guideDir = path.join(docsRepo, "src/content/docs/internal/guide");
 const guidePages = fs.existsSync(guideDir) ? walk(guideDir, /\.md$/) : [];
 /** The docs repo's own scripts (`pnpm preview` there), which its pages about writing the docs show. */
 const docsScripts = fs.existsSync(path.join(docsRepo, "package.json"))
@@ -77,6 +78,7 @@ const docsScripts = fs.existsSync(path.join(docsRepo, "package.json"))
 
 describe("commands in the docs", () => {
   it("are scripts in package.json or pnpm's own commands", () => {
+    expect(process.env.DOCS_DIR === undefined || guidePages.length > 0).toBe(true);
     const pages = [...guidePages, ...["README.md", "CLAUDE.md"].filter((f) => fs.existsSync(f))];
     const unknown = pages.flatMap((page) =>
       code(fs.readFileSync(page, "utf8")).flatMap((snippet) =>

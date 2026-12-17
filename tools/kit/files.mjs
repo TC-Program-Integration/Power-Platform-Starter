@@ -15,7 +15,7 @@ export function writeKit(root, record) {
   fs.writeFileSync(path.join(root, kitFileName), `${JSON.stringify(record, null, 2)}\n`);
   try {
     execSync(`pnpm exec prettier --write "${kitFileName}"`, { cwd: root, stdio: "ignore" });
-  } catch {}
+  } catch {} // formatting is a courtesy: kit.json is written either way
 }
 
 /** Reads a project's kit.json; null when it has none. */

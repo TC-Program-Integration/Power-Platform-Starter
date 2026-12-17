@@ -64,6 +64,9 @@ if (noCheck) {
   console.log(`Checking a clean copy of ${files.length} files in ${copy}`);
   steps.push(step("Install", "pnpm install --frozen-lockfile", copy));
   steps.push(step("All checks", "pnpm check", copy));
+  // A project with Azure Functions (a check:functions script) checks them too, as its CI does.
+  const copyScripts = JSON.parse(fs.readFileSync(path.join(copy, "package.json"), "utf8")).scripts ?? {};
+  if (copyScripts["check:functions"]) steps.push(step("Functions", "pnpm check:functions", copy));
   if (skipE2e) steps.push("- Browser tests: skipped (--skip-e2e)");
   else steps.push(step("Browser tests", "pnpm test:e2e", copy));
   steps.push(step("Build", "node tools/build.mjs", copy));
