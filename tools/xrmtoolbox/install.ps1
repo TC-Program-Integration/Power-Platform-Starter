@@ -53,14 +53,16 @@ if (-not $zips.Count) {
     $installedVer = if (Test-Path $target) { (Get-Item $target).VersionInfo.FileVersion } else { $null }
     try {
       $release = $null
+      # A pinned tool ("tag" in tools.json) installs that release, so every laptop runs the same deploy tools.
+      $releasePath = if ($tool.tag) { "releases/tags/$($tool.tag)" } else { "releases/latest" }
       if ($hasGh) {
-        $relJson = & gh api "repos/$($tool.repo)/releases/latest" 2>$null
+        $relJson = & gh api "repos/$($tool.repo)/$releasePath" 2>$null
         if ($LASTEXITCODE -eq 0 -and $relJson) { $release = $relJson | ConvertFrom-Json }
       } elseif ($token) {
         $headers = @{ Authorization = "Bearer $token"; "User-Agent" = "PowerPlatform-XrmUpdater"; Accept = "application/vnd.github.v3+json" }
-        $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$($tool.repo)/releases/latest" -Headers $headers -UseBasicParsing
+        $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$($tool.repo)/$releasePath" -Headers $headers -UseBasicParsing
       } else {
-        $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$($tool.repo)/releases/latest" -UseBasicParsing
+        $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$($tool.repo)/$releasePath" -UseBasicParsing
       }
       if (-not $release -or -not $release.tag_name) {
         Write-Host ("  {0,-38} (no published releases found in {1})" -f $tool.name, $tool.repo) -ForegroundColor DarkGray

@@ -30,7 +30,7 @@
     fetch("/__log", {
       method: "POST",
       body: detail === undefined ? title : `${title}\n${JSON.stringify(detail, null, 2)}`,
-    }).catch(() => {});
+    }).catch(() => undefined); // the log server is optional (tests run without it)
   }
 
   const persist = window.mockStore;

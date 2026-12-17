@@ -121,6 +121,7 @@ http
         }
         case "/host.css":
           return send(res, "text/css", fs.readFileSync(path.join(previewDir, "host.css")));
+        case "/mock-filter.js":
         case "/mock-query.js":
         case "/mock-persist.js":
         case "/mock-xrm.js":

@@ -26,7 +26,7 @@ export function typeCheck(projectDir) {
       stdio: "pipe",
     });
   } catch (error) {
-    throw new Error(`The schema doesn't type-check:\n${error.stdout || error.message}`);
+    throw new Error(`The schema doesn't type-check:\n${error.stdout || error.message}`, { cause: error });
   }
 }
 

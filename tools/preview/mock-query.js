@@ -46,17 +46,11 @@
     };
   }
 
-  /** "<field> eq|ne <value>" conditions joined with "and"; other conditions are ignored. */
+  /** Whether a row passes an OData $filter (mock-filter.js); a filter it cannot read throws. */
   function matches(row, filter) {
-    if (!filter) return true;
-    return filter.split(/\s+and\s+/i).every((condition) => {
-      const [, field, op, raw] = condition.trim().match(/^(\S+)\s+(eq|ne)\s+(.+)$/i) || [];
-      if (!field) return true;
-      const expected = raw === "null" ? "" : raw.replace(/^'(.*)'$/, "$1").replace(/''/g, "'");
-      const actual = field === "statecode" ? (row.statecode ?? 0) : rawValue(row[field]);
-      const equal = clean(actual) === clean(expected);
-      return op.toLowerCase() === "eq" ? equal : !equal;
-    });
+    return window.mockFilter.test(filter, (field) =>
+      field === "statecode" ? (row.statecode ?? 0) : rawValue(row[field]),
+    );
   }
 
   /** The FetchXML subset used by submissions: lookup joins, nested filters, ordering and paging.

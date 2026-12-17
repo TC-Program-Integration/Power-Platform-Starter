@@ -77,6 +77,8 @@ const docsScripts = fs.existsSync(path.join(docsRepo, "package.json"))
 
 describe("commands in the docs", () => {
   it("are scripts in package.json or pnpm's own commands", () => {
+    // CI sets DOCS_DIR: a missing or moved guide there must fail, not pass with no page read.
+    expect(process.env.DOCS_DIR === undefined || guidePages.length > 0).toBe(true);
     const pages = [...guidePages, ...["README.md", "CLAUDE.md"].filter((f) => fs.existsSync(f))];
     const unknown = pages.flatMap((page) =>
       code(fs.readFileSync(page, "utf8")).flatMap((snippet) =>

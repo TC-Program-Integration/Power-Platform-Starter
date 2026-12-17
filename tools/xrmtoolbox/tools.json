@@ -1,33 +1,38 @@
 {
-  "_readme": "XrmToolBox tools configured for this project. Public tools (private: false) download without GitHub sign-in; private tools require 'gh auth login' or $env:GH_TOKEN. Add tools/xrmtoolbox/tools.local.json (gitignored) to append, override, or disable ('enabled': false) tools locally.",
+  "_readme": "XrmToolBox tools configured for this project. Public tools (private: false) download without GitHub sign-in; private tools require 'gh auth login' or $env:GH_TOKEN. Each tool installs its pinned \"tag\" (raise it to take a new release; without a tag, the latest release). Add tools/xrmtoolbox/tools.local.json (gitignored) to append, override, or disable ('enabled': false) tools locally.",
   "tools": [
     {
       "name": "Flows as Code",
       "repo": "TC-Program-Integration/FlowsAsCode",
+      "tag": "v1.10.3",
       "private": false,
       "files": ["FlowsAsCode.dll"]
     },
     {
       "name": "Command Buttons",
       "repo": "TC-Program-Integration/CommandButtons",
+      "tag": "v1.5.3",
       "private": false,
       "files": ["CommandButtons.dll"]
     },
     {
       "name": "Schema as Code",
       "repo": "TC-Program-Integration/SchemaAsCode",
+      "tag": "v0.5.3",
       "private": false,
       "files": ["SchemaAsCode.dll"]
     },
     {
       "name": "Solution Delta",
       "repo": "TC-Program-Integration/SolutionDelta",
+      "tag": "v0.5.3",
       "private": false,
       "files": ["SolutionDelta.dll"]
     },
     {
       "name": "Web Resources Manager",
       "repo": "TC-Program-Integration/WebResourcesManager",
+      "tag": "v2.2026.11.20",
       "private": false,
       "files": [
         "MscrmTools.WebresourcesManager.dll",
