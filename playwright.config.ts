@@ -10,6 +10,10 @@ const port = 5655;
 export default defineConfig({
   testDir: "test/e2e",
   fullyParallel: true,
+  // On a developer's machine a worker per core starves the preview server and the pages, and a short-lived state
+  // (a spinner, "running…") can miss the default 5 s wait: half the cores, and 10 s per assertion. CI keeps its default.
+  workers: process.env.CI ? undefined : "50%",
+  expect: { timeout: 10_000 },
   reporter: [["list"], ["html", { open: "never", outputFolder: "test/.report" }]],
   outputDir: "test/.results",
   use: {
