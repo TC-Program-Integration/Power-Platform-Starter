@@ -70,8 +70,10 @@ const context = await esbuild.context({
 await context.watch();
 
 // HTML, CSS and mock data are read on each request, so a reload is enough after saving them.
+// A feature with only a command (no page folder) has nothing to watch.
 let reloadTimer;
-for (const dir of [...Object.values(features).map((f) => f.pageDir), previewDir, path.dirname(dataFile)]) {
+const watched = [...Object.values(features).map((f) => f.pageDir), previewDir, path.dirname(dataFile)];
+for (const dir of watched.filter((d) => fs.existsSync(d))) {
   fs.watch(dir, (_event, name) => {
     if (name && /\.(html|css|json)$/.test(name)) {
       clearTimeout(reloadTimer);
