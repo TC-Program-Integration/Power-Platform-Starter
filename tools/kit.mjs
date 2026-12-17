@@ -110,9 +110,7 @@ if (fs.existsSync(path.join(source, ".git"))) {
       );
       process.exit(1);
     }
-  } catch {
-    // Not a readable git checkout: the branch check is skipped.
-  }
+  } catch {} // not a readable git checkout: the branch check is skipped
 }
 const sourceKit = readKit(source);
 if (!sourceKit?.include) {
@@ -150,9 +148,7 @@ if (!dryRun) {
         cwd: projectDir,
         stdio: "ignore",
       });
-    } catch {
-      // Formatting is a courtesy: the files are written either way, and the commit hook formats them.
-    }
+    } catch {} // formatting is a courtesy: the commit hook formats them anyway
   }
 }
 const count = (name) => actions.filter((a) => a.action === name).length;

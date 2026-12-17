@@ -131,7 +131,8 @@ export default defineConfig(
     extends: [tseslint.configs.disableTypeChecked],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
     // `x == null` (null or undefined) is the plain JavaScript idiom here; every other comparison stays strict.
-    rules: { eqeqeq: ["error", "smart"] },
+    // An empty catch is a best-effort step (formatting, an optional check), with its reason in a trailing comment.
+    rules: { eqeqeq: ["error", "smart"], "no-empty": ["error", { allowEmptyCatch: true }] },
   },
   prettier,
 );
