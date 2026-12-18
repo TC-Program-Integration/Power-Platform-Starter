@@ -83,7 +83,7 @@ describe("deploy:dev dry run", () => {
       "would run: C:/xtb/XrmToolBox.Cli.exe run flows-as-code push --folder flows --solution MySol -c dev-conn --env-type dev --yes",
     );
     expect(text).toContain(
-      "would run: C:/xtb/XrmToolBox.Cli.exe run webresources-manager push --links webresources.links.xml -c dev-conn --env-type dev --yes",
+      "would run: C:/xtb/XrmToolBox.Cli.exe run webresources-manager push --links webresources.links.xml --solution MySol -c dev-conn --env-type dev --yes",
     );
     expect(text).toContain(
       "would run: C:/xtb/XrmToolBox.Cli.exe run command-buttons publish --repo . --app my_app --solution MySol -c dev-conn --env-type dev --yes",

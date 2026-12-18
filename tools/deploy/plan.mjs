@@ -97,6 +97,8 @@ export function planSteps({ config, steps, cli, connection }) {
             "push",
             "--links",
             "webresources.links.xml",
+            "--solution",
+            config.solution,
             "-c",
             connection,
             "--env-type",
