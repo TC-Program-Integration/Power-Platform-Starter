@@ -1,0 +1,12 @@
+{
+  "_readme": "Copy this file to deploy.config.json (git-ignored: it names your environment) and fill it in. Steps run only when configured: schema when there is a schema/ folder, flows when there is flows/build-all.py, webresources always, buttons when app is set, function when function is set. cli and connection can also come from the XTB_CLI and XTB_CONNECTION environment variables. Run pnpm deploy:dev --dry-run to see the commands first.",
+  "cli": "C:\\Users\\you\\XrmToolBox\\XrmToolBox.Cli.exe",
+  "connection": "my-dev-connection",
+  "solution": "MySolution",
+  "app": "my_app_unique_name",
+  "function": {
+    "dir": "function",
+    "resourceGroup": "my-resource-group",
+    "name": "my-function-app"
+  }
+}

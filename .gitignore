@@ -29,6 +29,9 @@ RELEASE.md
 # Playwright MCP output (screenshots and page data from signed-in sessions)
 .playwright-mcp/
 
+# A project's own deploy settings (environment names, the function app): deploy.config.example.json is the template
+deploy.config.json
+
 # Per-machine/team local XrmToolBox tool overrides
 tools/xrmtoolbox/tools.local.json
 
