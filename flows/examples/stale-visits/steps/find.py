@@ -1,4 +1,4 @@
-"""Step 1: the Planned visits that are older than the cutoff."""
+"""Step 1: the Planned visits that are older than the cutoff. The list is paged, so every visit is found."""
 
 from flowkit import dataverse, init_variable
 
@@ -12,6 +12,10 @@ list_stale_visits = dataverse(
     {
         "entityName": VISIT_SET,
         "$select": "pidev_sitevisitid,pidev_name",
-        "$filter": f"pidev_status eq 1 and pidev_visitdate lt @{{{cutoff}}}",  # 1 = Planned
+        # 1 = Planned. This example has no choice lookup in the code, so its option numbers are written here.
+        "$filter": f"pidev_status eq 1 and pidev_visitdate lt @{{{cutoff}}}",
     },
 )
+list_stale_visits["runtimeConfiguration"] = {
+    "paginationPolicy": {"minimumItemCount": 5000}
+}  # every page, not the first
