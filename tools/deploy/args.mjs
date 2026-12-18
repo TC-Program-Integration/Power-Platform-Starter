@@ -6,13 +6,13 @@
 export const stepNames = ["schema", "flows", "webresources", "buttons", "function"];
 
 /**
- * Reads the `--only` list ("schema,flows") into step names, in run order.
+ * Reads the `--only` list ("schema,flows", or separated by spaces as PowerShell passes a comma list) into step names.
  * @param {string} text the comma-separated step names
  * @returns {string[]} the steps asked for
  */
 export function parseOnly(text) {
   const asked = text
-    .split(",")
+    .split(/[,\s]+/)
     .map((name) => name.trim())
     .filter(Boolean);
   if (asked.length === 0) throw new Error("--only needs at least one step: " + stepNames.join(", ") + ".");
