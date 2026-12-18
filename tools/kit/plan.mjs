@@ -8,6 +8,13 @@
  * A file the project did not change takes the new version; a file it changed keeps its change,
  * and when the kit changed it too, the new version is written next to it as <file>.kit-new.
  */
+/**
+ * A kit file that a project could not have recorded before 2.6.7: the kit's walk skipped every folder named release or
+ * site, not only the root's, so files such as tools/release/zip.mjs were in projects but never in their record. Such a
+ * file takes the new version instead of being reported as changed by the project.
+ */
+const neverRecorded = (file) => /^[^/]+\/(?:[^/]+\/)*(?:release|site)\//.test(file);
+
 export function plan(base, local, next, exclude = [], isExcluded = () => false) {
   const actions = [];
   for (const [file, nextHash] of Object.entries(next)) {
@@ -18,6 +25,8 @@ export function plan(base, local, next, exclude = [], isExcluded = () => false) 
     else if (localHash === null && baseHash === null) actions.push({ file, action: "add" });
     else if (localHash === null) actions.push({ file, action: "keep-deleted" });
     else if (localHash === baseHash) actions.push({ file, action: "update" });
+    else if (baseHash === null && Object.keys(base).length > 0 && neverRecorded(file))
+      actions.push({ file, action: "update" });
     else if (nextHash === baseHash) actions.push({ file, action: "keep" });
     else actions.push({ file, action: "conflict" });
   }
