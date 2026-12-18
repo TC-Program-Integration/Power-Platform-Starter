@@ -6,7 +6,7 @@ import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { skippedDirs } from "../release/files.mjs";
+import { skipsDir } from "../release/files.mjs";
 
 export const kitFileName = "kit.json";
 
@@ -39,7 +39,7 @@ function walk(root, dir, keep = (name) => !name.endsWith(".kit-new") && !name.en
   if (!fs.existsSync(full)) return [];
   if (fs.statSync(full).isFile()) return [dir];
   return fs.readdirSync(full, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.isDirectory()) return skippedDirs.has(entry.name) ? [] : walk(root, `${dir}${entry.name}/`, keep);
+    if (entry.isDirectory()) return skipsDir(entry.name, dir === "") ? [] : walk(root, `${dir}${entry.name}/`, keep);
     return entry.isFile() && keep(entry.name) ? [`${dir}${entry.name}`] : [];
   });
 }
