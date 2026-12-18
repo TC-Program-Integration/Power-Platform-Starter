@@ -27,7 +27,8 @@ function dosDateTime(date) {
 }
 
 /**
- * Writes `zipFile` holding `entries` ({ name, data }), each stored as "<topFolder>/<name>".
+ * Writes `zipFile` holding `entries` ({ name, data }), each stored as "<topFolder>/<name>" (as "<name>" when
+ * topFolder is ""; a function app's zip needs host.json at its root).
  * @returns the number of files written
  */
 export function writeZip(zipFile, topFolder, entries, date = new Date(2026, 0, 1)) {
@@ -36,7 +37,8 @@ export function writeZip(zipFile, topFolder, entries, date = new Date(2026, 0, 1
   const central = [];
   let offset = 0;
   for (const entry of [...entries].sort((a, b) => a.name.localeCompare(b.name))) {
-    const name = Buffer.from(`${topFolder}/${entry.name.split(path.sep).join("/")}`, "utf8");
+    const relative = entry.name.split(path.sep).join("/");
+    const name = Buffer.from(topFolder ? `${topFolder}/${relative}` : relative, "utf8");
     const packed = zlib.deflateRawSync(entry.data, { level: 9 });
     const crc = crc32(entry.data);
     const header = Buffer.alloc(30);

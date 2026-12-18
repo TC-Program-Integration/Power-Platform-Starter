@@ -32,6 +32,7 @@
     "dv:access": "node tools/dv-access.mjs",
     "dv:pull": "node tools/dv-pull.mjs",
     "dv:verify": "node tools/dv-verify.mjs",
+    "deploy:dev": "node tools/deploy-dev.mjs",
     "dev": "node tools/preview.mjs",
     "dv:preview": "node tools/preview.mjs",
     "test": "vitest run",
@@ -52,7 +53,7 @@
     "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm exec lint-staged",
+    "pre-commit": "pnpm exec lint-staged --max-arg-length 4000",
     "pre-push": "node tools/kit.mjs hook && pnpm format:check && pnpm lint"
   },
   "lint-staged": {
