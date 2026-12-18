@@ -49,6 +49,8 @@ describe("deploy:dev arguments", () => {
     const { parseArgs } = await load<ArgsModule>("tools/deploy/args.mjs");
     expect(parseArgs(["--only=webresources", "-y"])).toMatchObject({ only: ["webresources"], yes: true });
     expect(parseArgs(["--help"]).help).toBe(true);
+    // PowerShell passes "--only a,b" as one argument with spaces
+    expect(parseArgs(["--only", "function flows"]).only).toEqual(["flows", "function"]);
     expect(parseArgs([])).toEqual({ only: null, yes: false, dryRun: false, allowBranch: false, help: false });
   });
 
