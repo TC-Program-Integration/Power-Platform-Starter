@@ -1,15 +1,21 @@
 /**
  * The queries and the verdicts behind `pnpm dv:verify`, kept free of pac so they can be tested.
  * Every query only reads: web resources by name, command buttons (appaction) by unique name,
- * cloud flows (workflow, category 5) by id or name.
+ * cloud flows (workflow, category 5) by id or name, environment variables (see env-values.mjs).
  */
+import { envQuery, envVerdicts } from "./env-values.mjs";
+
 const escapeXml = (value) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const values = (list) => list.map((value) => `<value>${escapeXml(value)}</value>`).join("");
 
-/** FetchXML for everything deploy.json and flows.json say should be in the environment. */
-export function queries(deploy, flows) {
+/**
+ * FetchXML for everything deploy.json and flows.json say should be in the environment. envScope
+ * (from env-values.mjs) adds the environment variable check; without it that check is skipped.
+ */
+export function queries(deploy, flows, envScope) {
   const result = {};
+  if (envScope) result.envValues = envQuery(envScope);
   if (deploy.webResources.length)
     result.webResources = `<fetch><entity name="webresource"><attribute name="name" /><filter>
       <condition attribute="name" operator="in">${values(deploy.webResources.map((r) => r.name))}</condition>
@@ -68,5 +74,16 @@ export function verdicts(deploy, flows, outputs) {
       return lines.some(isOn) ? { ok: true, detail: "exists, on" } : { ok: false, detail: "exists but is off" };
     },
   );
+  if ("envValues" in outputs) {
+    const output = outputs.envValues;
+    if (output.ok) results.push(...envVerdicts(output.output));
+    else
+      results.push({
+        kind: "warning",
+        name: "Environment variables",
+        ok: null,
+        detail: "could not check (query failed)",
+      });
+  }
   return results;
 }

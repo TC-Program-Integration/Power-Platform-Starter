@@ -2,7 +2,8 @@
 /**
  * Checks that what the last builds produced is in the environment, read-only through pac:
  * every web resource of dist/deploy.json, every command button it describes, and every flow of
- * flows/out/flows.json (and that the flow is on).
+ * flows/out/flows.json (and that the flow is on). Environment variables of the project that have no
+ * value in the environment are warnings (they run on their default): set a value before a release.
  *
  *   pnpm dv:verify                      against the environment pac is signed in to
  *   pnpm dv:verify --flows              flows only (needs flows/out/flows.json, not dist/deploy.json)
@@ -16,6 +17,7 @@ import path from "node:path";
 import { projectDir } from "./features.mjs";
 import { pacFetch } from "./pac.mjs";
 import { queries, verdicts } from "./verify/checks.mjs";
+import { envScope, envSummary } from "./verify/env-values.mjs";
 
 const args = process.argv.slice(2).filter((arg) => arg !== "--");
 const flowsOnly = args.includes("--flows");
@@ -43,7 +45,7 @@ if (flowsOnly) {
 const outputs = {};
 try {
   await Promise.all(
-    Object.entries(queries(deploy, flows)).map(async ([key, xml]) => {
+    Object.entries(queries(deploy, flows, envScope(projectDir))).map(async ([key, xml]) => {
       outputs[key] = await pacFetch(xml, { environment });
     }),
   );
@@ -53,12 +55,16 @@ try {
 }
 
 const results = verdicts(deploy, flows, outputs);
-const mark = (ok) => (ok === true ? "ok " : ok === false ? "NO " : " ? ");
+const mark = (ok) => (ok === true ? "ok " : ok === false ? "NO " : ok === "warn" ? " ! " : " ? ");
 for (const r of results) console.log(`${mark(r.ok)} ${r.kind.padEnd(15)} ${r.name.padEnd(45)} ${r.detail}`);
 for (const [key, output] of Object.entries(outputs))
   if (!output.ok) console.error(`\nThe ${key} query failed:\n${output.output}`);
 if (!flows.length) console.log("\nNo flows/out/flows.json: run pnpm flows:build to check flows too.");
-const missing = results.filter((r) => r.ok !== true).length;
+const defaults = results.filter((r) => r.ok === "warn").length;
+const summary = envSummary(defaults);
+if (summary) console.log(`\n${summary}`);
+// Warnings do not fail the check; only missing or unknown items do.
+const missing = results.filter((r) => r.kind !== "warning" && r.ok !== true).length;
 console.log(
   missing ? `\n${missing} item(s) need attention.` : "\nEverything the build produced is in the environment.",
 );
