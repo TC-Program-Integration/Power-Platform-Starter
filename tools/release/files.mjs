@@ -22,11 +22,19 @@ export const skippedDirs = new Set([
   ".coverage",
 ]);
 
+/** Folders skipped only at the project root: the release and docs site outputs (tools/release/ is kit code). */
+export const rootOnlyDirs = new Set(["release", "site"]);
+
+/** Whether a folder named `name` is skipped; `atRoot` is true for a folder directly under the project root. */
+export function skipsDir(name, atRoot) {
+  return skippedDirs.has(name) && (atRoot || !rootOnlyDirs.has(name));
+}
+
 function walk(root, dir = "") {
   return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
     const relative = path.join(dir, entry.name);
     if (entry.name === ".git") return [];
-    if (entry.isDirectory()) return skippedDirs.has(entry.name) ? [] : walk(root, relative);
+    if (entry.isDirectory()) return skipsDir(entry.name, dir === "") ? [] : walk(root, relative);
     return entry.isFile() && !entry.name.endsWith(".log") ? [relative] : [];
   });
 }
