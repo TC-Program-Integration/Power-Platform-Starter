@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "Power Platform starter (React): Power Automate flows as code."
 requires-python = ">=3.10"
 # flowkit, the package that builds the flows (power-flowkit on PyPI, imported as flowkit); it needs nothing else.
-dependencies = ["power-flowkit==2.5.1"]
+dependencies = ["power-flowkit==2.8.0"]
 
 [dependency-groups]
 # Checks that run before a change is pushed: formatting, lint, types.
