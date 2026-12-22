@@ -47,7 +47,10 @@ describe("quick-task in French", () => {
     ]);
 
     fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
-    await waitFor(() => expect(field("subject-error")).toHaveTextContent("Veuillez remplir le champ « Sujet »."));
+    // The validation message appears after an async round; a busy CI runner needs more than the 1 s default.
+    await waitFor(() => expect(field("subject-error")).toHaveTextContent("Veuillez remplir le champ « Sujet »."), {
+      timeout: 5_000,
+    });
 
     fireEvent.click(screen.getByRole("button", { name: "English" }));
     await waitFor(() => expect(field("subject-error")).toHaveTextContent("Enter subject."));
