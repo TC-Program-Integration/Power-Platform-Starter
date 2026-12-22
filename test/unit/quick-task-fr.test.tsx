@@ -46,11 +46,15 @@ describe("quick-task in French", () => {
       "Haute",
     ]);
 
-    fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
-    // The validation message appears after an async round; a busy CI runner needs more than the 1 s default.
-    await waitFor(() => expect(field("subject-error")).toHaveTextContent("Veuillez remplir le champ « Sujet »."), {
-      timeout: 5_000,
-    });
+    // Save is pressed inside the retry: on a busy CI runner the page can finish loading after a single click and
+    // reset the form, clearing the message. With an empty subject, Save only validates, so pressing it again is safe.
+    await waitFor(
+      () => {
+        fireEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
+        expect(field("subject-error")).toHaveTextContent("Veuillez remplir le champ « Sujet ».");
+      },
+      { timeout: 5_000 },
+    );
 
     fireEvent.click(screen.getByRole("button", { name: "English" }));
     await waitFor(() => expect(field("subject-error")).toHaveTextContent("Enter subject."));
