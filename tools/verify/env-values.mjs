@@ -10,7 +10,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 /** Pac prints the value id of a linked value row as a GUID; a cell that is one means a value exists. */
-const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** Every GUID in a text, glued or not (pac prints the ids it adds next to the default value). */
+const GUID_ANYWHERE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
 /** Longest default value shown in a warning. */
 const MAX_DEFAULT = 60;
 
@@ -31,8 +32,9 @@ export function envScope(projectDir) {
 }
 
 /**
- * FetchXML: each definition in scope with its default value and, through an outer join, the id of
- * its value row in this environment (blank when there is none).
+ * FetchXML: each definition in scope that has no value row in this environment (an outer join kept
+ * only where the value is null), with its default value. Every row it returns is a warning, so no
+ * id has to be read from pac's table (pac 2.13 adds the definition id and glues joined ids to it).
  */
 export function envQuery(scope) {
   const filter = scope.prefix
@@ -45,28 +47,24 @@ export function envQuery(scope) {
       </link-entity>`;
   return `<fetch><entity name="environmentvariabledefinition"><attribute name="schemaname" /><attribute name="defaultvalue" />
     ${filter}
-    <link-entity name="environmentvariablevalue" from="environmentvariabledefinitionid" to="environmentvariabledefinitionid" link-type="outer" alias="v">
-      <attribute name="environmentvariablevalueid" />
-    </link-entity></entity></fetch>`;
+    <link-entity name="environmentvariablevalue" from="environmentvariabledefinitionid" to="environmentvariabledefinitionid" link-type="outer" alias="v" />
+    <filter><condition entityname="v" attribute="environmentvariablevalueid" operator="null" /></filter>
+    </entity></fetch>`;
 }
 
 /** Shortens a default value to at most MAX_DEFAULT characters, with "..." when cut. */
 const shorten = (value) => (value.length > MAX_DEFAULT ? `${value.slice(0, MAX_DEFAULT - 3)}...` : value);
 
 /**
- * One "warn" verdict per definition with no value in the environment. The output rows are pac's
- * text table: schema name, then the default value and the value id (a blank cell disappears).
+ * One "warn" verdict per row of pac's text table (the query returns only definitions with no value):
+ * the schema name is the first word; the default value is the rest, without the ids pac adds.
  */
 export function envVerdicts(output) {
   const results = [];
   for (const line of output.split(/\r?\n/)) {
-    const [name, ...cells] = line
-      .split(/\s{2,}|\t/)
-      .map((cell) => cell.trim())
-      .filter(Boolean);
-    if (!name || name === "schemaname") continue;
-    if (cells.some((cell) => GUID.test(cell))) continue;
-    const value = cells.join(" ");
+    const [name, ...rest] = line.trim().split(/\s+/);
+    if (!name || name === "schemaname" || !/^[A-Za-z][\w]*_\w+$/.test(name)) continue;
+    const value = rest.join(" ").replace(GUID_ANYWHERE, "").trim();
     results.push({
       kind: "warning",
       name,
@@ -76,7 +74,6 @@ export function envVerdicts(output) {
   }
   return results;
 }
-
 /** The summary line after the warnings, or null when there are none. */
 export function envSummary(count) {
   return count

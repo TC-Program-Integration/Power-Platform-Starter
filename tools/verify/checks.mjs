@@ -34,9 +34,12 @@ export function queries(deploy, flows, envScope) {
   return result;
 }
 
-/** The output lines (pac prints a text table) holding `text` as a whole cell. */
+/**
+ * The output lines (pac prints a text table) holding `text` between spaces or line ends. Not split into cells:
+ * pac pads a column only to its widest value, so cells can be one space apart.
+ */
 const linesWith = (output, text) =>
-  output.split(/\r?\n/).filter((line) => line.split(/\s{2,}|\t/).some((cell) => cell.trim() === text));
+  output.split(/\r?\n/).filter((line) => ` ${line.trim().replace(/\s+/g, " ")} `.includes(` ${text} `));
 
 /** True when pac's flow row says the flow is on (statecode "Activated" or 1). */
 const isOn = (line) => /(^|\s)(Activated|1)(\s|$)/.test(line) && !/(^|\s)(Draft|Suspended)(\s|$)/.test(line);
