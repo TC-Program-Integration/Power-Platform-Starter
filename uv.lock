@@ -106,11 +106,11 @@ wheels = [
 
 [[package]]
 name = "power-flowkit"
-version = "2.5.1"
+version = "2.8.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f4/a2/4b8861a841ba8218fe3e6cec9fd08cb650682f1266917d852f161046d1c3/power_flowkit-2.5.1.tar.gz", hash = "sha256:3bb7e7d386a09980aa4b0e0bfa02fb318ef97f191d1342331492845d22757db5", size = 38575, upload-time = "2026-12-07T04:33:07.042Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/56/0923b190637097f41f9268ce4a760f94db1143e2626b43c1e14ca6fd53a9/power_flowkit-2.8.0.tar.gz", hash = "sha256:83c526f05fab146917c8f272bf6376d8c6b1ea4ff83b8c28c09d8657a4480c70", size = 59477, upload-time = "2026-12-22T05:09:29.146Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/a3/dd0597aad3fd6bdcdedd9cabe33eebe50141c8e3f333dd4deaa7f99ff8f6/power_flowkit-2.5.1-py3-none-any.whl", hash = "sha256:77f55ef0a416bf7bf98d929af50f23543d6c03242989c42e1c0aead96fe9f237", size = 52594, upload-time = "2026-12-07T04:33:06.247Z" },
+    { url = "https://files.pythonhosted.org/packages/29/48/c8b12198b68fdfc0cfa19978fba5f5f222228d315b58f10a7617acde0c63/power_flowkit-2.8.0-py3-none-any.whl", hash = "sha256:92f1c257ab686ad0e121b6a9f4f191db49c4e19edaa375ea6545c0e6eb569daa", size = 82068, upload-time = "2026-12-22T05:09:28.36Z" },
 ]
 
 [[package]]
@@ -129,7 +129,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "power-flowkit", specifier = "==2.5.1" }]
+requires-dist = [{ name = "power-flowkit", specifier = "==2.8.0" }]
 
 [package.metadata.requires-dev]
 dev = [
