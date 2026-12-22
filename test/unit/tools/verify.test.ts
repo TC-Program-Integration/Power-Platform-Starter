@@ -73,6 +73,22 @@ describe("dv:verify", () => {
     ]);
   });
 
+  it("finds rows whose columns pac padded to one space", async () => {
+    const { verdicts } = await load();
+    const outputs = {
+      flows: {
+        ok: true,
+        output: [
+          "workflowid                           name         statecode",
+          "11111111-1111-1111-1111-111111111111 Nightly sync Activated",
+        ].join("\n"),
+      },
+    };
+    expect(verdicts({ webResources: [], commands: [] }, flows.slice(0, 1), outputs)).toEqual([
+      { kind: "Flow", name: "Nightly sync", ok: true, detail: "exists, on" },
+    ]);
+  });
+
   it("supports verifying flows alone when web resources and commands are empty", async () => {
     const { queries, verdicts } = await load();
     const emptyDeploy = { webResources: [], commands: [] };

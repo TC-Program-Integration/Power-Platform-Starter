@@ -12,7 +12,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const banner = /^(Microsoft PowerPlatform CLI|Version:|Online documentation:|Feedback, Suggestions, Issues:)/;
+/** pac lines that are not output: its banner, and the "Connected as / to" lines some profiles print first. */
+const banner =
+  /^(Microsoft PowerPlatform CLI|Version:|Online documentation:|Feedback, Suggestions, Issues:|Connected as |Connected to\.\.\.)/;
 /** Errors from two pac processes touching the same local files at once; worth one retry. */
 const transient = /being used by another process|cannot access the file|is locked/i;
 

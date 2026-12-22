@@ -25,14 +25,15 @@ interface ChecksModule {
 const load = async <T>(file: string) => (await import(/* @vite-ignore */ pathToFileURL(path.resolve(file)).href)) as T;
 
 const GUID = "1f0c2b3e-1111-4222-8333-444455556666";
-/** Pac's text table: a header, one row with a value, one without, one with a long default. */
+/**
+ * Pac's text table for the query (definitions with no value only): a header, then rows whose definition id pac
+ * adds next to the default; a column padded to its widest value leaves one space; a long default.
+ */
 const output = [
-  "schemaname                 defaultvalue                 environmentvariablevalueid",
-  `pidev_NotifyEmail          dev@example.org              ${GUID}`,
-  "pidev_ApiBase              https://dev.example.org/api/v1",
-  `pidev_Long                 ${"a".repeat(80)}`,
+  "schemaname     defaultvalue                    environmentvariabledefinitionid",
+  `pidev_ApiBase  https://dev.example.org/api/v1  ${GUID}`,
+  `pidev_Long     ${"a".repeat(80)} ${GUID}`,
 ].join("\n");
-
 describe("environment variable check", () => {
   it("asks for the project's definitions by prefix, or by solution when there is no prefix", async () => {
     const { envQuery } = await load<EnvModule>("tools/verify/env-values.mjs");
@@ -44,9 +45,16 @@ describe("environment variable check", () => {
     );
   });
 
-  it("warns for a definition with no value and not for one with a value", async () => {
+  it("asks only for definitions with no value in the environment", async () => {
+    const { envQuery } = await load<EnvModule>("tools/verify/env-values.mjs");
+    expect(envQuery({ prefix: "pidev" })).toContain(
+      '<condition entityname="v" attribute="environmentvariablevalueid" operator="null" />',
+    );
+  });
+
+  it("warns for each row, with the default value and without the ids pac adds", async () => {
     const { envVerdicts } = await load<EnvModule>("tools/verify/env-values.mjs");
-    const verdicts = envVerdicts(output);
+    const verdicts = envVerdicts(`Connected as someone\n\n${output}`);
     expect(verdicts.map((v) => v.name)).toEqual(["pidev_ApiBase", "pidev_Long"]);
     expect(verdicts[0]).toEqual({
       kind: "warning",
@@ -55,7 +63,6 @@ describe("environment variable check", () => {
       detail: "runs on its default value: https://dev.example.org/api/v1",
     });
   });
-
   it("shortens a long default value to 60 characters", async () => {
     const { envVerdicts } = await load<EnvModule>("tools/verify/env-values.mjs");
     const [, long] = envVerdicts(output);
