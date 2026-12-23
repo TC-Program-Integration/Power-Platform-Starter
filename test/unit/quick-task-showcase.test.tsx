@@ -2,7 +2,9 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@ui";
+import { ActionsPanel } from "../../src/features/quick-task/page/showcase/ActionsPanel";
 import { ChoicePanel } from "../../src/features/quick-task/page/showcase/ChoicePanel";
+import { FeedbackPanel } from "../../src/features/quick-task/page/showcase/FeedbackPanel";
 import { DialogPanel } from "../../src/features/quick-task/page/showcase/DialogPanel";
 import { ListPanel } from "../../src/features/quick-task/page/showcase/ListPanel";
 import { OverlayPanel } from "../../src/features/quick-task/page/showcase/OverlayPanel";
@@ -87,5 +89,28 @@ describe("the quick-task showcase panels", () => {
     expect(screen.queryByText(/Sélection : aucune\./)).toBeNull();
     await user.keyboard("{Enter}");
     expect(screen.getByText(/Ouverte : /)).toBeTruthy();
+  });
+
+  it("draws the dialog footer with its button variants, in French", () => {
+    const { container } = render(
+      <LanguageProvider initial="fr">
+        <ActionsPanel />
+      </LanguageProvider>,
+    );
+    const footer = container.querySelector(".pp-page-footer");
+    expect(footer?.querySelector(".pp-page-footer-start")).toBeTruthy();
+    expect(footer?.querySelector(".pp-page-footer-end")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Imprimer" }).classList).toContain("pp-icon-only");
+    expect(screen.getByRole("button", { name: "Imprimer" }).querySelector("svg")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Ajouter une note" }).classList).toContain("pp-outline-accent");
+    expect(screen.getByRole("button", { name: "Abandonner" }).classList).toContain("pp-secondary");
+    expect(screen.getByRole("button", { name: "Soumettre" }).classList).toContain("pp-button");
+  });
+
+  it("shows the four alert kinds with their icons and a block spinner", () => {
+    const { container } = render(<FeedbackPanel />);
+    expect(container.querySelectorAll(".pp-alert")).toHaveLength(4);
+    expect(container.querySelectorAll(".pp-alert svg")).toHaveLength(4);
+    expect(container.querySelector(".pp-spinner-block")).toBeTruthy();
   });
 });
