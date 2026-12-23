@@ -20,10 +20,14 @@ setup.log
 /release/
 doctor-report.txt
 
-.claude
-CLAUDE.md
-.agents
-AGENTS.md
+# AI agents: AGENTS.md (the rules), CLAUDE.md (points to it), .agents/skills and .codex/agents are tracked so every
+# developer's agent works the same way; each tool's per-machine state and personal overrides are not
+.claude/
+CLAUDE.local.md
+AGENTS.override.md
+.codex/*
+!.codex/agents/
+!.codex/config.toml
 RELEASE.md
 
 # Playwright MCP output (screenshots and page data from signed-in sessions)
