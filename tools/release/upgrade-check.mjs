@@ -92,8 +92,12 @@ function upgrade(tag, work) {
     const left = kitNewFiles(project).map((file) => path.relative(project, file));
     if (left.length) throw new Error(`conflict files left: ${left.join(", ")}`);
   });
-  // The example feature's tests are the project's own (not kit files): take the working tree's, as its owner would
-  step("Take the example feature's tests", () => {
+  // The example feature and its tests are the project's own (not kit files): take the working tree's, as its owner
+  // would, so a new showcase panel arrives with the test that covers it
+  step("Take the example feature and its tests", () => {
+    const feature = path.join("src", "features", "quick-task");
+    fs.rmSync(path.join(project, feature), { recursive: true, force: true });
+    fs.cpSync(path.join(starter, feature), path.join(project, feature), { recursive: true });
     const tests = path.join(starter, "test", "unit");
     for (const file of fs.readdirSync(tests).filter((name) => name.startsWith("quick-task")))
       fs.copyFileSync(path.join(tests, file), path.join(project, "test", "unit", file));
