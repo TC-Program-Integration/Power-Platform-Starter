@@ -5,6 +5,7 @@
  */
 
 import { Section, Tabs, useLanguage } from "@ui";
+import { ActionsPanel } from "./ActionsPanel";
 import { ChartPanel } from "./ChartPanel";
 import { ChoicePanel } from "./ChoicePanel";
 import { DialogPanel } from "./DialogPanel";
@@ -17,6 +18,7 @@ import { TablePanel } from "./TablePanel";
 const labels = {
   en: {
     title: "Component showcase",
+    actions: "Buttons",
     feedback: "Feedback",
     list: "List",
     table: "Table",
@@ -28,6 +30,7 @@ const labels = {
   },
   fr: {
     title: "Vitrine des composants",
+    actions: "Boutons",
     feedback: "Rétroaction",
     list: "Liste",
     table: "Tableau",
@@ -44,6 +47,7 @@ export function Showcase() {
   const t = labels[useLanguage().language];
   const tabs = [
     { id: "showcase-feedback", label: t.feedback, content: <FeedbackPanel /> },
+    { id: "showcase-actions", label: t.actions, content: <ActionsPanel /> },
     { id: "showcase-list", label: t.list, content: <ListPanel /> },
     { id: "showcase-table", label: t.table, content: <TablePanel /> },
     { id: "showcase-chart", label: t.chart, content: <ChartPanel /> },

@@ -51,6 +51,7 @@ export function FeedbackPanel() {
       </Alert>
       <Alert kind="error">{t.errorBody}</Alert>
       <Spinner label={t.loading} />
+      <Spinner block />
       <div className="qt-inline">
         <Badge>{t.badges[0]}</Badge>
         <Badge tone="accent">{t.badges[1]}</Badge>
