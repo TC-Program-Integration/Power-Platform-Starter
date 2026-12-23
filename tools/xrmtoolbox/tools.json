@@ -4,28 +4,28 @@
     {
       "name": "Flows as Code",
       "repo": "TC-Program-Integration/FlowsAsCode",
-      "tag": "v1.10.3",
+      "tag": "v1.11.0",
       "private": false,
       "files": ["FlowsAsCode.dll"]
     },
     {
       "name": "Command Buttons",
       "repo": "TC-Program-Integration/CommandButtons",
-      "tag": "v1.5.3",
+      "tag": "v1.5.4",
       "private": false,
       "files": ["CommandButtons.dll"]
     },
     {
       "name": "Schema as Code",
       "repo": "TC-Program-Integration/SchemaAsCode",
-      "tag": "v0.5.3",
+      "tag": "v0.6.0",
       "private": false,
       "files": ["SchemaAsCode.dll"]
     },
     {
       "name": "Solution Delta",
       "repo": "TC-Program-Integration/SolutionDelta",
-      "tag": "v0.5.3",
+      "tag": "v0.5.4",
       "private": false,
       "files": ["SolutionDelta.dll"]
     },

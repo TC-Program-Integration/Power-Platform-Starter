@@ -1,6 +1,9 @@
 {
   "_readme": "The shared kit: the files every project made from this starter shares (tools, the flow build, test helpers, configs), the npm package @tc-program-integration/power-kit (the core, the UI kit and the schema builders), whose range kit:update copies into the project's package.json, and the Python package power-flowkit (flowkit), whose pin kit:update copies into the project's pyproject.toml. Each package is made in its own repository: https://github.com/TC-Program-Integration/power-kit and https://github.com/TC-Program-Integration/power-flowkit. Projects take updates with pnpm kit:update <this folder>; see https://tc-program-integration.github.io/docs/guide/7-maintain/update-the-kit/. The docs are not part of the kit: they live in the TC-Program-Integration/docs repo.",
   "include": [
+    ".agents/skills/kit-change/",
+    ".agents/skills/docs-change/",
+    ".agents/skills/kit-troubleshooting/",
     ".editorconfig",
     ".gitattributes",
     ".prettierrc.json",
