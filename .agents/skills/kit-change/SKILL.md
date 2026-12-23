@@ -36,7 +36,8 @@ The kit is made in four places, always in this order. A project never holds its 
 1. Raise `"@tc-program-integration/power-kit": "^x.y.z"` in `package.json` and/or `power-flowkit==x.y.z` in
    `pyproject.toml`; `pnpm install`, `uv sync`.
 2. A new or changed UI component gets a panel in `src/features/quick-task/page/showcase/` and a test in
-   `test/unit/quick-task-showcase.test.tsx`, and a row in the guide's `8-reference/web-resources/` page (docs repo).
+   `test/unit/quick-task-showcase.test.tsx`, and its row in the docs repo's `tools/libraries/power-kit/` pages (and
+   `internal/guide/8-reference/web-resources/core-and-ui-components.md` for a new component).
    Labels in a showcase panel must not repeat the page's own button names (Save, Cancel): page tests find buttons
    by name and fail on two.
 3. A kit file change (anything in `kit.json`) is made here, never in a project. A new tool or script used by the kit
