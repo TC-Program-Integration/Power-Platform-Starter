@@ -14,7 +14,8 @@ them with `pnpm kit:update`. The libraries are packages, made in their own publi
 
 ## Read before working
 
-- The guide (docs repo, `../docs/src/content/docs/guide/`, https://tc-program-integration.github.io/docs/guide/):
+- The guide (docs repo, `../docs/src/content/docs/internal/guide/`,
+  https://tc-program-integration.github.io/docs/internal/guide/):
   the rules are `8-reference/project/conventions.md`, the design `1-learn/02-how-the-project-works.md`, the React side
   `1-learn/03-react-in-web-resources.md`, the commands `8-reference/project/commands.md`.
 - The skills in `.agents/skills/` (below): open the one that matches the task before starting it.
