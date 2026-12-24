@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 /**
  * Guards the file-length rule of the conventions page
- * (https://tc-program-integration.github.io/docs/guide/8-reference/project/conventions/): no source, test, tool or
+ * (https://tc-program-integration.github.io/docs/internal/guide/8-reference/project/conventions/): no source, test, tool or
  * flow file is longer than 175 lines. A long file is hard to read, especially when many functions refer to each
  * other: move parts into modules. Documentation pages (Markdown), data files (JSON), lock files and
  * generated output are not counted.

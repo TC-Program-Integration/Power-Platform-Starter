@@ -2,7 +2,7 @@
 # reaches Power Platform without passing formatting, lint, types, tests with coverage, a build,
 # the browser tests and the Python flow checks; the commands test reads the shared guide from the docs repo.
 # The jobs run in parallel. The push hook runs only formatting and lint; the rest runs here
-# (see https://tc-program-integration.github.io/docs/guide/4-build/test-and-check/02-the-checks/).
+# (see https://tc-program-integration.github.io/docs/internal/guide/4-build/test-and-check/02-the-checks/).
 # Actions are pinned to commit SHAs (the comment names the version), so a moved tag cannot change what runs.
 name: CI
 

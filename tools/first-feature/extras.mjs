@@ -17,7 +17,7 @@ export function componentChecks(root, feature) {
     check(
       `src/features/${name}/page/char-counter/CharCounter.tsx exists`,
       fs.existsSync(path.join(pageDir, "char-counter", "CharCounter.tsx")),
-      "see https://tc-program-integration.github.io/docs/guide/4-build/add-a-ui-component/",
+      "see https://tc-program-integration.github.io/docs/internal/guide/4-build/add-a-ui-component/",
     ),
     check("the page uses <CharCounter />", used, "show it under the notes field"),
     check("CharCounter has its own test", fs.existsSync(path.join(root, testFile)), testFile),

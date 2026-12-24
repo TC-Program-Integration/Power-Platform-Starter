@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Checks the first-feature exercise: the files are your own work, then every quality check passes
- * (https://tc-program-integration.github.io/docs/guide/3-first-feature/first-feature/). Prints what is missing, or "READY".
+ * (https://tc-program-integration.github.io/docs/internal/guide/3-first-feature/first-feature/). Prints what is missing, or "READY".
  *
  *   pnpm first-feature:check [feature-name] [--web | --flow] [--table <table>]
  */

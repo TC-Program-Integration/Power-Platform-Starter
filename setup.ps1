@@ -47,7 +47,7 @@ try {
     Refresh-Path
     if (Has "scoop") { Ok "scoop $(Verify scoop)" }
     elseif (Test-Path "$HOME\scoop") {
-      throw "The folder $HOME\scoop exists but 'scoop' is not found. Add $HOME\scoop\shims to your PATH (https://tc-program-integration.github.io/docs/guide/2-set-up/01-install/, section 1) and run setup.cmd again."
+      throw "The folder $HOME\scoop exists but 'scoop' is not found. Add $HOME\scoop\shims to your PATH (https://tc-program-integration.github.io/docs/internal/guide/2-set-up/01-install/, section 1) and run setup.cmd again."
     }
     else {
       try { Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force }
