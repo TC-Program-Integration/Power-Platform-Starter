@@ -7,7 +7,7 @@ vi.setConfig({ testTimeout: 30_000 });
 
 /**
  * Guards the rules of the conventions page: markup is JSX, styles are in .css files, and nothing builds DOM by hand
- * or from strings (https://tc-program-integration.github.io/docs/guide/8-reference/project/conventions/).
+ * or from strings (https://tc-program-integration.github.io/docs/internal/guide/8-reference/project/conventions/).
  */
 const srcDir = path.resolve("src");
 

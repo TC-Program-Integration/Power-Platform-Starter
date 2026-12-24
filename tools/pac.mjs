@@ -86,7 +86,7 @@ export async function runPac(args, attempt = 1) {
   if (result.error) {
     const error = new Error(
       result.error.code === "ENOENT"
-        ? "pac was not found. Install the Power Platform CLI (see https://tc-program-integration.github.io/docs/guide/2-set-up/01-install/) and open a new terminal."
+        ? "pac was not found. Install the Power Platform CLI (see https://tc-program-integration.github.io/docs/internal/guide/2-set-up/01-install/) and open a new terminal."
         : `pac could not be started: ${result.error.message}`,
     );
     error.code = result.error.code;

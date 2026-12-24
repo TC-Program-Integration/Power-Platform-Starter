@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
  * Guards the rule of flowkit (the Python package power-flowkit, imported as flowkit): it is changed only in its own
  * repository (github.com/TC-Program-Integration/power-flowkit), published to PyPI, then pinned by kit:update. A project
  * (and the starter) never keeps its own copy or installs it from anywhere but PyPI
- * (https://tc-program-integration.github.io/docs/guide/7-maintain/change-the-power-kit/).
+ * (https://tc-program-integration.github.io/docs/internal/guide/7-maintain/change-the-power-kit/).
  */
 const read = (file: string) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "");
 const pyproject = read("pyproject.toml");

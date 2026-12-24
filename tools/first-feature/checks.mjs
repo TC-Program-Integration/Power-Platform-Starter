@@ -134,7 +134,7 @@ export function fileChecks(root, name, options = {}) {
       check(
         `the mock data for ${where} has your table`,
         mockHasTable(root, relative, table),
-        `add the table to ${relative} (https://tc-program-integration.github.io/docs/guide/8-reference/web-resources/mock-dataverse/)`,
+        `add the table to ${relative} (https://tc-program-integration.github.io/docs/internal/guide/8-reference/web-resources/mock-dataverse/)`,
       ),
     );
   }

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
  * Guards the rule of the power-kit (the core, the UI kit and the schema builders): it is changed only in its own
  * repository (github.com/TC-Program-Integration/power-kit), published to npm, then taken with kit:update. A project
  * (and the starter) never keeps its own copy, patches the installed package or installs it from anywhere but npm
- * (https://tc-program-integration.github.io/docs/guide/7-maintain/change-the-power-kit/).
+ * (https://tc-program-integration.github.io/docs/internal/guide/7-maintain/change-the-power-kit/).
  */
 const kitPackage = "@tc-program-integration/power-kit";
 const read = (file: string) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "");

@@ -81,4 +81,4 @@ console.log(`
 Next:
   pnpm dv:preview ${name}     try it on mock data
   pnpm test                   its unit tests
-  Then change config.ts (table and columns), the page and the tests. See https://tc-program-integration.github.io/docs/guide/4-build/build-a-feature/.`);
+  Then change config.ts (table and columns), the page and the tests. See https://tc-program-integration.github.io/docs/internal/guide/4-build/build-a-feature/.`);
